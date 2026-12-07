@@ -515,3 +515,16 @@ body.week6-open { overflow: hidden; }
 /* solved answers stay fully readable even though the button is disabled */
 .w6-chunk.solved:disabled { opacity: 1; color: var(--ink); }
 .w6-chunk.solved.why:disabled { color: #f1cb3d; }
+
+/* Story bank: the three-step intro and the question bank */
+.w6-bank-screen .w6-three span { font: 800 12px var(--detail); letter-spacing: .14em; }
+.w6-qbank { width: min(900px,100%); margin: 14px auto 0; text-align: center; }
+.w6-draw { padding: 11px 20px; border: 0; border-radius: 99px; background: var(--forest); color: var(--yellow); font: 800 14px var(--detail); cursor: pointer; transition: transform .2s ease; }
+.w6-draw:hover { transform: translateY(-2px); }
+.w6-qbank details { margin-top: 12px; text-align: left; }
+.w6-qbank summary { width: fit-content; margin: 0 auto; padding: 8px 4px; color: var(--forest); font: 700 14px var(--detail); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.w6-qbank ol { display: grid; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; counter-reset: q; }
+.w6-qbank li { counter-increment: q; }
+.w6-qbank li button { position: relative; width: 100%; padding: 11px 14px 11px 46px; border: 1px solid var(--line); border-radius: 12px; background: white; color: var(--ink); font: 400 16px/1.4 var(--display); text-align: left; cursor: pointer; transition: border-color .2s ease, background .2s ease; }
+.w6-qbank li button::before { content: counter(q); position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--forest); color: var(--yellow); font: 700 13px var(--detail); }
+.w6-qbank li button:hover { border-color: var(--gold); background: #fbf5e1; }

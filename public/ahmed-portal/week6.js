@@ -130,6 +130,34 @@
     { key: "point", label: "THE POINT", hint: "The reason I’m telling you this is because…", placeholder: "mistakes feel huge to you and small to everyone else" }
   ];
 
+  // The question bank: tap one to start remembering a story.
+  const storyQuestions = [
+    "When was a time you did something that seemed impossible?",
+    "Is there a defining moment that captures your essence or mission?",
+    "What’s the most important lesson you’ve learned that changed the way you see the world?",
+    "Can you describe a moment in your life when everything changed?",
+    "What’s the most significant “aha” moment you’ve ever experienced?",
+    "Tell me about a time you faced a challenge that reshaped your perspective.",
+    "What’s one obstacle you overcame that you’re most proud of?",
+    "Was there a time you felt stuck, and what did you do to move forward?",
+    "Can you recall a conflict that, once resolved, changed your outlook on life or work?",
+    "What’s the happiest moment in your journey so far?",
+    "If you could relive one moment, good or bad, to learn from it again, which would it be?",
+    "Which values guide your decisions, and can you share a story that illustrates one of them in action?",
+    "Is there a time you had to stand up for something you believed in, even when it was difficult?",
+    "What does “success” mean to you, and can you recall a time you truly felt it?",
+    "Looking back, what experience taught you the most about yourself?",
+    "How did a past mistake or setback pave the way for something better?",
+    "What advice would you give your younger self, and why?",
+    "What’s your earliest memory that shaped who you are today?",
+    "How did your upbringing or environment influence the path you chose?",
+    "Was there a defining moment in your early life that set you on your current journey?",
+    "What are you aiming for in the future, and can you tell a story from your past that fuels this ambition?",
+    "When you imagine your ideal future, which past experiences guide your vision?",
+    "What legacy do you hope to leave, and which story from your life best encapsulates that goal?",
+    "Have you had a near-death experience?"
+  ];
+
   const prompts = {
     "Places": ["A place you still think about.", "A place where something surprised you."],
     "People": ["Someone who changed how you think.", "Someone who made you laugh when you needed it."],
@@ -151,8 +179,9 @@
   // Step 6 (paint the scene) was retired; saved positions on it move on to the next slide.
   // Step 14 (three eyes) comes before step 13 (collect stories): learn where stories hide, then start collecting.
   // Step 21 (why storytelling matters) is a newer slide placed before the fact-versus-story slide.
-  const stepOrder = [0, 21, 1, 2, 4, 20, 5, 9, 11, 12, 14, 13, 15, 16, 17, 18, 19];
-  const lectureStepCount = 14;
+  // Step 22 (your story bank) comes right after the story template and before the three eyes.
+  const stepOrder = [0, 21, 1, 2, 4, 20, 5, 9, 11, 12, 22, 14, 13, 15, 16, 17, 18, 19];
+  const lectureStepCount = 15;
   const completeStep = 16;
   let previousFocus = null;
   let timers = [];
@@ -166,7 +195,7 @@
   const update = patch => portal.updateWeek6(patch);
   const getLevel = () => exposure.clampLevel(getState().currentLevel || portal.getState().currentLevel || 1);
   // Step 20 sits in the same chapter and stage as step 4.
-  const slot = step => step === 20 ? 4 : step === 21 ? 1 : step;
+  const slot = step => step === 20 ? 4 : step === 21 ? 1 : step === 22 ? 12 : step;
   const chapterFor = step => chapters.find(chapter => slot(step) >= chapter.start && slot(step) <= chapter.end);
   const stageFor = step => stages.find(stage => slot(step) <= stage.end) || stages[stages.length - 1];
 
@@ -272,6 +301,18 @@
         </div>
         <div class="w3-agenda">${chapters.map((chapter, index) => `<article data-w3-animate style="--i:${index + 6}"><span>${String(index + 1).padStart(2, "0")}</span><strong>${esc(chapter.title)}</strong></article>`).join("")}</div>
       `, { className: "opening w6-opening", nextLabel: "Begin the story" });
+    } else if (step === 22) {
+      page = shell(`
+        <p class="w3-eyebrow">BUILD YOUR STORY BANK</p>
+        <h1 id="week6PageTitle">What makes someone<br /><em>interesting to talk to?</em></h1>
+        <p class="w3-lede">Stories. Nothing humanizes you more, and nothing builds rapport faster. It works in casual conversations and in business meetings.</p>
+        <div class="w6-three">
+          <article style="--i:0"><span>01 · COLLECT</span><strong>Mine your stories</strong><p>Everyone has thousands of stories. You just need to dig for them.</p></article>
+          <article style="--i:1"><span>02 · TELL</span><strong>Say them out loud</strong><p>Tell them to people, or record a video.</p></article>
+          <article style="--i:2"><span>03 · REFINE</span><strong>Make them better</strong><p>Every time you tell a story, it gets sharper.</p></article>
+        </div>
+        <p class="w3-coach-note">Next, you will meet the three eyes that spot stories, and a bank of questions that help you mine them.</p>
+      `, { className: "w6-bank-screen" });
     } else if (step === 21) {
       page = shell(`
         <p class="w3-eyebrow">WHY IT MATTERS</p>
@@ -478,6 +519,8 @@
         <div class="w6-remind"><p>Every story you collect has the same parts. Remember to find them:</p><div><span class="who">Who</span><span class="where">Where</span><span class="when">When</span><span class="what">What happened</span><span class="why">Why (the point)</span></div></div>
         <div class="w6-prompts" role="group" aria-label="Story idea starters">${Object.keys(prompts).map(name => `<button type="button" class="${category === name ? "on" : ""}" data-w6-prompt="${esc(name)}">${esc(name)}</button>`).join("")}</div>
         <p class="w6-prompt-out ${category ? "in" : ""}" data-w6-prompt-out aria-live="polite">${category ? esc(state.promptText || prompts[category][0]) : "Tap a starter. Let a memory come back."}</p>
+        <div class="w6-qbank"><button type="button" class="w6-draw" data-w6-draw>Draw a random question</button>
+          <details><summary>All ${storyQuestions.length} questions to mine your stories</summary><ol>${storyQuestions.map((question, index) => `<li><button type="button" data-w6-question="${index}">${esc(question)}</button></li>`).join("")}</ol></details></div>
         <form class="w6-add" data-w6-add><input type="text" maxlength="60" placeholder="Give the story a short title, like “Behind the curtain”" data-w6-book-title aria-label="Story title" /><button type="submit" class="w5-primary">Add to my shelf</button></form>
         <div class="w6-shelf" data-w6-shelf>${shelf(library)}</div>
         <p class="w3-coach-note">Add at least three story ideas. <span data-w6-book-count>${library.length}</span> on your shelf.</p>
@@ -862,6 +905,20 @@
         root.querySelector(".w6-chain")?.classList.add("joined");
       }
       const tried = root.querySelector("[data-w6-link-count]"); if (tried) tried.textContent = (getState().linkTried || []).length;
+      return;
+    }
+
+    const question = event.target.closest("[data-w6-question], [data-w6-draw]");
+    if (question) {
+      const text = question.matches("[data-w6-draw]")
+        ? storyQuestions[Math.floor(Math.random() * storyQuestions.length)]
+        : storyQuestions[Number(question.dataset.w6Question)];
+      update({ promptCategory: "Questions", promptText: text });
+      root.querySelectorAll("[data-w6-prompt]").forEach(button => button.classList.remove("on"));
+      const out = root.querySelector("[data-w6-prompt-out]");
+      out.classList.remove("in"); void out.offsetWidth; out.classList.add("in");
+      out.textContent = text;
+      out.scrollIntoView({ block: "nearest", behavior: "smooth" });
       return;
     }
 
