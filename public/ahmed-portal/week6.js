@@ -6,19 +6,20 @@
   const root = document.querySelector("#week6Root");
   if (!portal || !exposure || !root) return;
 
+  // Each chapter and stage lists the slides it holds, in the order they are shown.
   const chapters = [
-    { title: "Why Stories Move People", start: 1, end: 2 },
-    { title: "Structure + Vocal Variety", start: 4, end: 5 },
-    { title: "The Point", start: 9, end: 10 },
-    { title: "Tell It and Keep It", start: 11, end: 14 }
+    { title: "Why Stories Move People", steps: [1] },
+    { title: "The Story Formula", steps: [20, 5, 23] },
+    { title: "The Point", steps: [9, 11, 24] },
+    { title: "Tell It and Keep It", steps: [12, 22, 13] }
   ];
 
   const stages = [
-    { name: "WHY", end: 2 },
-    { name: "FORMULA", end: 5 },
-    { name: "POINT", end: 10 },
-    { name: "TELL", end: 14 },
-    { name: "PROVE", end: 16 }
+    { name: "WHY", steps: [0, 1] },
+    { name: "FORMULA", steps: [20, 5, 23] },
+    { name: "POINT", steps: [9, 11, 24] },
+    { name: "TELL", steps: [12, 22, 13] },
+    { name: "PROVE", steps: [15, 16] }
   ];
 
   // The last week has one final assignment, so there are no exposure levels to choose from.
@@ -179,9 +180,10 @@
   // Step 6 (paint the scene) was retired; saved positions on it move on to the next slide.
   // Step 14 (three eyes) comes before step 13 (collect stories): learn where stories hide, then start collecting.
   // Step 21 (why storytelling matters) is a newer slide placed before the fact-versus-story slide.
-  // Step 22 (your story bank) comes right after the story template and before the three eyes.
-  const stepOrder = [0, 21, 1, 2, 4, 20, 5, 9, 11, 12, 22, 14, 13, 15, 16, 17, 18, 19];
-  const lectureStepCount = 15;
+  // Retired from the order (code kept so they can come back): 21 (study stats), 2 (three feelings),
+  // 4 (story equation) and 14 (three eyes). New: 23 (the turn) and 24 (fit the moment).
+  const stepOrder = [0, 1, 20, 5, 23, 9, 11, 24, 12, 22, 13, 15, 16, 17, 18, 19];
+  const lectureStepCount = stepOrder.indexOf(16) + 1;
   const completeStep = 16;
   let previousFocus = null;
   let timers = [];
@@ -194,10 +196,8 @@
   const getState = () => portal.getState().week6Lecture;
   const update = patch => portal.updateWeek6(patch);
   const getLevel = () => exposure.clampLevel(getState().currentLevel || portal.getState().currentLevel || 1);
-  // Step 20 sits in the same chapter and stage as step 4.
-  const slot = step => step === 20 ? 4 : step === 21 ? 1 : step === 22 ? 12 : step;
-  const chapterFor = step => chapters.find(chapter => slot(step) >= chapter.start && slot(step) <= chapter.end);
-  const stageFor = step => stages.find(stage => slot(step) <= stage.end) || stages[stages.length - 1];
+  const chapterFor = step => chapters.find(chapter => chapter.steps.includes(step));
+  const stageFor = step => stages.find(stage => stage.steps.includes(step)) || stages[stages.length - 1];
 
   function later(fn, ms) { const id = setTimeout(fn, ms); timers.push(id); return id; }
   function clearTimers() {
@@ -222,7 +222,7 @@
     const afterMission = step > completeStep && step < 20;
     const canBack = step > 0 && !options.lockBack;
     const progress = Math.round((Math.min(lectureStepCount, slideNumber) / lectureStepCount) * 100);
-    const chapterLabel = step === 0 ? "YOUR FIVE CHAPTERS" : afterMission ? "MISSION FOLLOW-UP" : "WEEK 6 · FINAL LECTURE";
+    const chapterLabel = step === 0 ? `YOUR ${["", "ONE", "TWO", "THREE", "FOUR", "FIVE"][chapters.length] || chapters.length} CHAPTERS` : afterMission ? "MISSION FOLLOW-UP" : "WEEK 6 · FINAL LECTURE";
     const chapterTitle = chapter?.title || (step === 0 ? "Storytelling" : afterMission ? "Turn experience into evidence" : "Bring it all together");
     const stage = stageFor(step);
 
@@ -281,8 +281,8 @@
     clearTimers();
     const state = getState();
     const savedStep = Number(state.currentStep || 0);
-    // A saved spot on a retired slide (3, 6, 7, 8 or 10) moves on to the next slide in the real order.
-    const retiredNext = { 3: 4, 6: 9, 7: 9, 8: 9, 10: 11 };
+    // A saved spot on a retired slide moves on to the next slide in the real order.
+    const retiredNext = { 2: 20, 3: 20, 4: 20, 6: 23, 7: 9, 8: 9, 10: 11, 14: 13, 21: 1 };
     const resumeAt = retiredNext[savedStep] ?? savedStep;
     const step = stepOrder.includes(resumeAt) ? resumeAt : stepOrder.find(item => item >= resumeAt) ?? 0;
     if (step !== savedStep) update({ currentStep: step });
@@ -301,17 +301,43 @@
         </div>
         <div class="w3-agenda">${chapters.map((chapter, index) => `<article data-w3-animate style="--i:${index + 6}"><span>${String(index + 1).padStart(2, "0")}</span><strong>${esc(chapter.title)}</strong></article>`).join("")}</div>
       `, { className: "opening w6-opening", nextLabel: "Begin the story" });
+    } else if (step === 23) {
+      page = shell(`
+        <p class="w3-eyebrow">WHAT MAKES A STORY WORTH HEARING</p>
+        <h1 id="week6PageTitle">No change,<br /><em>no story.</em></h1>
+        <p class="w3-lede">A story needs a turn: something was at stake, and then it changed. Here is the turn in the curtain story.</p>
+        <div class="w6-turn">
+          <article data-w3-animate style="--i:0"><small>BEFORE</small><p>My heart was pounding, my mouth was dry, and my hands wouldn’t stop shaking.</p></article>
+          <article class="turn" data-w3-animate style="--i:1"><small>THE TURN</small><p>“That’s not fear. That’s excitement.”</p></article>
+          <article data-w3-animate style="--i:2"><small>AFTER</small><p>So I said it too. And I walked out smiling.</p></article>
+        </div>
+        <div class="w6-flat" data-w3-animate style="--i:3"><small>NO TURN</small><p>“I gave a talk last spring. It went fine.”</p><span>True, but nothing changed, so nobody remembers it.</span></div>
+        <p class="w3-coach-note">Before you tell a story, ask yourself one question: what changed?</p>
+      `, { className: "w6-turn-screen" });
+    } else if (step === 24) {
+      page = shell(`
+        <p class="w3-eyebrow">STORIES IN REAL LIFE</p>
+        <h1 id="week6PageTitle">Pick the story.<br /><em>Fit the moment.</em></h1>
+        <div class="w6-moments">
+          <article data-w3-animate style="--i:0"><small>SMALL TALK · ABOUT 30 SECONDS</small><h2>“How was your weekend?”</h2><p>A few lines of the incident, then the point. Skip the link.</p></article>
+          <article data-w3-animate style="--i:1"><small>JOB INTERVIEW · 1 TO 2 MINUTES</small><h2>“Tell me about yourself.”</h2><p>One story that shows who you are. The link is the job: why it makes you right for this role.</p></article>
+          <article data-w3-animate style="--i:2"><small>MEETING · ABOUT 1 MINUTE</small><h2>“Why should we do this?”</h2><p>A short story from a client or a project. The link is the decision on the table.</p></article>
+        </div>
+        <div class="w6-short" data-w3-animate style="--i:3"><small>MAKE IT SHORT</small><p>One sentence to set the scene. The moment it changed. The point. Cut everything else.</p></div>
+        <p class="w3-coach-note">The same story can be 30 seconds or 2 minutes. Read the room, then choose.</p>
+      `, { className: "w6-moments-screen" });
     } else if (step === 22) {
       page = shell(`
         <p class="w3-eyebrow">BUILD YOUR STORY BANK</p>
         <h1 id="week6PageTitle">What makes someone<br /><em>interesting to talk to?</em></h1>
         <p class="w3-lede">Stories. Nothing humanizes you more, and nothing builds rapport faster. It works in casual conversations and in business meetings.</p>
         <div class="w6-three">
-          <article style="--i:0"><span>01 · COLLECT</span><strong>Mine your stories</strong><p>Everyone has thousands of stories. You just need to dig for them.</p></article>
+          <article style="--i:0"><span>01 · COLLECT</span><strong>Mine your stories</strong><p>Everyone has thousands of stories. Dig for them, and write each one down the day it happens.</p></article>
           <article style="--i:1"><span>02 · TELL</span><strong>Say them out loud</strong><p>Tell them to people, or record a video.</p></article>
           <article style="--i:2"><span>03 · REFINE</span><strong>Make them better</strong><p>Every time you tell a story, it gets sharper.</p></article>
         </div>
-        <p class="w3-coach-note">Next, you will meet the three eyes that spot stories, and a bank of questions that help you mine them.</p>
+        <p class="w6-ask"><b>Rapport goes both ways.</b> Ask for stories too: “What’s the story behind that?”</p>
+        <p class="w3-coach-note">Next, a bank of questions to help you mine your own stories.</p>
       `, { className: "w6-bank-screen" });
     } else if (step === 21) {
       page = shell(`
@@ -512,13 +538,11 @@
       `, { className: "w6-builder-screen" });
     } else if (step === 13) {
       const library = state.library || [];
-      const category = state.promptCategory || "";
+      const shown = state.promptCategory === "Questions" ? state.promptText : "";
       page = shell(`
         <p class="w3-eyebrow">YOUR LIBRARY OF STORIES</p>
         <h1 id="week6PageTitle">Great storytellers don’t invent stories.<br /><em>They collect them.</em></h1>
-        <div class="w6-remind"><p>Every story you collect has the same parts. Remember to find them:</p><div><span class="who">Who</span><span class="where">Where</span><span class="when">When</span><span class="what">What happened</span><span class="why">Why (the point)</span></div></div>
-        <div class="w6-prompts" role="group" aria-label="Story idea starters">${Object.keys(prompts).map(name => `<button type="button" class="${category === name ? "on" : ""}" data-w6-prompt="${esc(name)}">${esc(name)}</button>`).join("")}</div>
-        <p class="w6-prompt-out ${category ? "in" : ""}" data-w6-prompt-out aria-live="polite">${category ? esc(state.promptText || prompts[category][0]) : "Tap a starter. Let a memory come back."}</p>
+        <p class="w6-prompt-out ${shown ? "in" : ""}" data-w6-prompt-out aria-live="polite">${shown ? esc(shown) : "Draw a question. Let a memory come back."}</p>
         <div class="w6-qbank"><button type="button" class="w6-draw" data-w6-draw>Draw a random question</button>
           <details><summary>All ${storyQuestions.length} questions to mine your stories</summary><ol>${storyQuestions.map((question, index) => `<li><button type="button" data-w6-question="${index}">${esc(question)}</button></li>`).join("")}</ol></details></div>
         <form class="w6-add" data-w6-add><input type="text" maxlength="60" placeholder="Give the story a short title, like “Behind the curtain”" data-w6-book-title aria-label="Story title" /><button type="submit" class="w5-primary">Add to my shelf</button></form>
