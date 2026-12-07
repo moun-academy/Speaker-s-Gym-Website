@@ -515,3 +515,41 @@ body.week6-open { overflow: hidden; }
 /* solved answers stay fully readable even though the button is disabled */
 .w6-chunk.solved:disabled { opacity: 1; color: var(--ink); }
 .w6-chunk.solved.why:disabled { color: #f1cb3d; }
+
+/* Story bank: the three-step intro and the question bank */
+.w6-bank-screen .w6-three span { font: 800 12px var(--detail); letter-spacing: .14em; }
+.w6-qbank { width: min(900px,100%); margin: 14px auto 0; text-align: center; }
+.w6-draw { padding: 11px 20px; border: 0; border-radius: 99px; background: var(--forest); color: var(--yellow); font: 800 14px var(--detail); cursor: pointer; transition: transform .2s ease; }
+.w6-draw:hover { transform: translateY(-2px); }
+.w6-qbank details { margin-top: 12px; text-align: left; }
+.w6-qbank summary { width: fit-content; margin: 0 auto; padding: 8px 4px; color: var(--forest); font: 700 14px var(--detail); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.w6-qbank ol { display: grid; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; counter-reset: q; }
+.w6-qbank li { counter-increment: q; }
+.w6-qbank li button { position: relative; width: 100%; padding: 11px 14px 11px 46px; border: 1px solid var(--line); border-radius: 12px; background: white; color: var(--ink); font: 400 16px/1.4 var(--display); text-align: left; cursor: pointer; transition: border-color .2s ease, background .2s ease; }
+.w6-qbank li button::before { content: counter(q); position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--forest); color: var(--yellow); font: 700 13px var(--detail); }
+.w6-qbank li button:hover { border-color: var(--gold); background: #fbf5e1; }
+
+/* Lecture 6 refresh: the turn, fit the moment, ask for stories */
+.w6-ask { width: min(900px,100%); margin: 18px auto 0; padding: 14px 20px; border: 1px dashed #cdbf95; border-radius: 14px; background: #fbf5e1; font: 400 clamp(17px,1.9vw,20px)/1.45 var(--display); text-align: center; }
+.w6-ask b { color: var(--forest); }
+.w6-turn { width: min(960px,100%); display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 12px; margin: 24px auto 0; }
+.w6-turn article, .w6-moments article { display: grid; align-content: start; gap: 8px; padding: 22px 20px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.92); box-shadow: var(--shadow); text-align: left; }
+.w6-turn article.turn { border-color: var(--forest); background: var(--forest); color: white; transform: translateY(-6px); }
+.w6-turn small, .w6-moments small, .w6-flat small, .w6-short small { color: var(--gold-dark); font: 800 11px var(--detail); letter-spacing: .16em; }
+.w6-turn article.turn small { color: var(--yellow); }
+.w6-turn p { margin: 0; font: 400 clamp(18px,1.9vw,21px)/1.45 var(--display); }
+.w6-turn article.turn p { font-size: clamp(21px,2.3vw,26px); font-style: italic; }
+.w6-flat { width: min(720px,100%); margin: 18px auto 0; padding: 14px 20px; border: 1px dashed var(--line); border-radius: 14px; text-align: center; opacity: .85; }
+.w6-flat p { margin: 6px 0 2px; color: var(--muted); font: italic 400 19px var(--display); text-decoration: line-through; text-decoration-color: rgba(0,0,0,.25); }
+.w6-flat span { color: var(--muted); font: 400 14px var(--detail); }
+.w6-moments { width: min(960px,100%); display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 24px auto 0; }
+.w6-moments article { border-top: 5px solid var(--gold); }
+.w6-moments article:nth-child(2) { border-top-color: var(--forest); } .w6-moments article:nth-child(3) { border-top-color: var(--green); }
+.w6-moments h2 { margin: 0; font: italic 500 clamp(21px,2.2vw,25px)/1.25 var(--display); }
+.w6-moments p { margin: 0; color: var(--muted); font: 400 17px/1.55 var(--display); }
+.w6-short { width: min(960px,100%); margin: 14px auto 0; padding: 16px 22px; border-radius: 14px; background: var(--forest); color: white; text-align: center; }
+.w6-short small { color: var(--yellow); }
+.w6-short p { margin: 6px 0 0; font: 400 clamp(18px,2vw,22px)/1.45 var(--display); }
+.w6-library-screen .w6-prompt-out { margin-top: 22px; }
+@media (max-width: 760px) { .w6-turn, .w6-moments { grid-template-columns: 1fr; } .w6-turn article.turn { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .w6-turn article.turn { transform: none; } }
