@@ -15,14 +15,14 @@ function fixture(saved,remote,coaching=false) {
 }
 
 
-test('Ahmed’s second coaching update preserves Lecture 1 and shows the third booking',async()=>{
+test('Ahmed’s portal preserves Lecture 1 and shows the fourth booking in Dubai time',async()=>{
  const app=fixture(null,null,true);for(let i=0;i<8;i++)await Promise.resolve();
  assert.equal(app.portal.client.id,'ahmed');assert.equal(app.portal.client.name,'Ahmed');
  const s=app.portal.getState();assert.equal(s.reflections.length,0);assert.equal(s.evidence.length,0);
  assert.equal(s.week1Lecture.lectureCompletedAt,'2026-11-20');
  for(let week=1;week<=6;week++){if(week>1)assert.equal(s['week'+week+'Lecture'].lectureCompletedAt,null);assert.equal(s['week'+week+'Lecture'].missionStatus,'not-started');}
  assert.deepEqual(s.coachingFollowUps,undefined);
- const card=app.elements.get('#coachingSession').innerHTML;assert.match(card,/17 December 2026/);assert.match(card,/6:00/);assert.match(card,/calendar invitation/);assert.doesNotMatch(card,/meet\.google\.com/);assert.doesNotMatch(card,/Proposed|awaiting confirmation/);
+ const card=app.elements.get('#coachingSession').innerHTML;assert.match(card,/Tuesday, 29 December 2026.*5:00\s*pm/i);assert.match(card,/Dubai time · 60 minutes/);assert.match(fs.readFileSync(root+'/index.html','utf8'),/Tuesday, December 29, 2026, 5–6 p.m. Dubai time/);assert.doesNotMatch(card,/meet\.google\.com/);assert.doesNotMatch(card,/Proposed|awaiting confirmation/);
  assert.ok(app.calls.every(call=>call.url.includes('client=ahmed')));
 });
 test('Introduction workshop persists across reload alongside answers, reflections, start date and independent missions',()=>{

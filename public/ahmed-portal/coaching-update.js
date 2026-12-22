@@ -30,11 +30,11 @@ window.AHMED_COACHING_UPDATE = {
   "nextCall": {
     "status": "confirmed",
     "label": "Your next coaching call",
-    "start": "2026-12-17T18:00:00+04:00",
-    "end": "2026-12-17T19:00:00+04:00",
+    "start": "2026-12-29T17:00:00+04:00",
+    "end": "2026-12-29T18:00:00+04:00",
     "timeZone": "Asia/Dubai",
-    "prepTitle": "Have your presentation ready.",
-    "prepText": "We’ll review your video and practice your presentation. Use the Google Meet link in your calendar invitation."
+    "prepTitle": "Vary your pace as you practice.",
+    "prepText": "Keep using PREP and projecting your voice. Speed up to add energy, then slow down to give your main point more weight."
   },
   "history": [
     {
