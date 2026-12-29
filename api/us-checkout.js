@@ -38,7 +38,7 @@ export function sessionParams(pack, body, origin) {
         unit_amount: pack.price * 100,
         product_data: {
           name: `${pack.name}: ${pack.hours} hours of private coaching`,
-          description: "Live, online and 1-on-1 with Marouane Al Mandri. Includes personal feedback, one year of the Speaker's Gym app, the community and the MOUN Academy course, and your own portal.",
+          description: "Live, online and 1-on-1 with Marouane Al Mandri. Includes personal feedback, plus the Speaker's Gym app, community, MOUN Academy course and your own portal while you are enrolled.",
         },
       },
     }],

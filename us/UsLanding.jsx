@@ -440,7 +440,7 @@ export default function UsLanding() {
           <div className="us-included">
             <Reveal className="us-included-head">
               <h3>More than sessions. <em>Included with every package.</em></h3>
-              <p className="us-sub">Marouane works with you live. Everything else keeps you moving in between.</p>
+              <p className="us-sub">Marouane works with you live. Everything else keeps you moving in between, for as long as you’re enrolled.</p>
               <figure><img src="/us/portal.webp" alt="The Speaker's Gym portal, showing today’s speaking practice" width="781" height="832" loading="lazy" decoding="async" /></figure>
             </Reveal>
             <ul>
