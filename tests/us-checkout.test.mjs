@@ -72,3 +72,21 @@ test("a Stripe failure sends the visitor back without a charge", async () => {
   await createHandler({ env, connect: fake({ create: async () => { throw new Error("down"); } }).connect })(post({ package: "lead" }), r);
   assert.equal(r.headers.Location, "/us?checkout=error#packages");
 });
+
+test("the payment page carries the logo, and a refused logo never stops the sale", async () => {
+  const f = fake();
+  await createHandler({ env, connect: f.connect })(post({ package: "lead" }), res());
+  assert.equal(f.calls[0].branding_settings.logo.url, "https://www.speakers-gym.com/Logo.png");
+
+  const tries = [];
+  const create = async (p) => {
+    tries.push(p);
+    if (p.branding_settings) throw Object.assign(new Error("bad logo"), { type: "StripeInvalidRequestError" });
+    return { url: "https://checkout.stripe.com/c/pay/cs_test_x" };
+  };
+  const r = res();
+  await createHandler({ env, connect: fake({ create }).connect })(post({ package: "lead" }), r);
+  assert.equal(tries.length, 2);
+  assert.equal(tries[1].line_items[0].price_data.unit_amount, 55000);
+  assert.match(r.headers.Location, /^https:\/\/checkout\.stripe\.com\//);
+});

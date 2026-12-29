@@ -22,6 +22,28 @@ export function stripeKey(env) {
   return key;
 }
 
+/* The look of the US payment page only. The Stripe account's own branding and other checkouts stay as they are. */
+const LOGO = { type: "url", url: "https://www.speakers-gym.com/Logo.png" };
+const BRANDING = {
+  display_name: "The Speaker's Gym",
+  logo: LOGO,
+  icon: LOGO,
+  background_color: "#111111",
+  button_color: "#d9c06f",
+  border_style: "rounded",
+};
+
+// A problem with the logo or colors must never stop a sale: try once more with Stripe's plain look.
+async function createSession(stripe, params) {
+  try {
+    return await stripe.checkout.sessions.create({ ...params, branding_settings: BRANDING });
+  } catch (error) {
+    if (error.type !== "StripeInvalidRequestError") throw error;
+    console.error("US checkout branding was refused:", error.message);
+    return stripe.checkout.sessions.create(params);
+  }
+}
+
 export function sessionParams(pack, body, origin) {
   const metadata = { page: "us", package: pack.id, hours: String(pack.hours) };
   for (const key of TRACKING) {
@@ -85,7 +107,7 @@ export function createHandler({ env = process.env, connect = (key) => new Stripe
       const pack = PACKAGES.find((p) => p.id === body.package);
       if (!key || !pack) throw new Error(key ? "unknown_package" : "stripe_not_configured");
       const host = request.headers["x-forwarded-host"] || request.headers.host;
-      const session = await connect(key).checkout.sessions.create(sessionParams(pack, body, `https://${host}`));
+      const session = await createSession(connect(key), sessionParams(pack, body, `https://${host}`));
       return go(session.url);
     } catch (error) {
       console.error("US checkout failed:", error.message);
