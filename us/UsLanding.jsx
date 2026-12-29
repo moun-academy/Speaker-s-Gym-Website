@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import brandLogo from "../Logo.webp";
 import marouanePhoto from "../Marouane.webp";
 import HeroVideo from "../HeroVideo.jsx";
-import YouTubeEmbed from "../YouTubeEmbed.jsx";
+import "../YouTubeEmbed.css";
 import groupPhoto from "../hero-video-thumbnail.webp";
 import { VIDEOS } from "../testimonials.js";
 import CalendlyInline from "./CalendlyInline.jsx";
@@ -150,25 +150,36 @@ function Ladder() {
   );
 }
 
-/* A short from Marouane's YouTube channel. The player and its captions load only after a click. */
-function CoachVideo() {
+/* Drawn covers, never stills from the videos. YouTube loads only after a click. */
+function ClickVideo({ id, title, params, label, children }) {
   const [play, setPlay] = useState(false);
+  if (play) {
+    return (
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0${params || ""}`}
+        title={title}
+        allow="autoplay; encrypted-media; picture-in-picture; web-share"
+        allowFullScreen
+      />
+    );
+  }
+  return (
+    <button type="button" className="yt-facade us-cover" onClick={() => setPlay(true)} aria-label={label}>
+      {children}
+      <span className="yt-play" aria-hidden="true" />
+    </button>
+  );
+}
+
+function CoachVideo() {
   return (
     <figure className="us-short">
       <div>
-        {play ? (
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/${COACH_VIDEO.id}?autoplay=1&playsinline=1&rel=0&cc_load_policy=1&cc_lang_pref=en`}
-            title={COACH_VIDEO.title}
-            allow="autoplay; encrypted-media; picture-in-picture"
-            allowFullScreen
-          />
-        ) : (
-          <button type="button" className="yt-facade" onClick={() => setPlay(true)} aria-label={`Play video, 1 minute: ${COACH_VIDEO.title}`}>
-            <img src="/us/coach-video.webp" alt="" width="399" height="720" loading="lazy" decoding="async" />
-            <span className="yt-play" aria-hidden="true" />
-          </button>
-        )}
+        <ClickVideo id={COACH_VIDEO.id} title={COACH_VIDEO.title} params="&cc_load_policy=1&cc_lang_pref=en" label={`Play video, 1 minute: ${COACH_VIDEO.title}`}>
+          <small>1-minute lesson</small>
+          <strong>{COACH_VIDEO.title}</strong>
+          <img src={marouanePhoto} alt="" width="680" height="680" loading="lazy" decoding="async" />
+        </ClickVideo>
       </div>
       <figcaption>Watch a 1-minute lesson</figcaption>
     </figure>
@@ -204,6 +215,17 @@ function Moments() {
       <div aria-hidden="true">{[...MOMENTS, ...MOMENTS].map((m, i) => <span key={i}>{m}</span>)}</div>
     </div>
   );
+}
+
+/* One voice filling the room: quiet at the edges, full in the middle, with two calm pauses. */
+const ROOM = Array.from({ length: 64 }, (_, i) => {
+  if ([21, 22, 43, 44].includes(i)) return 3;
+  const swell = Math.sin((Math.PI * (i + 0.5)) / 64) ** 1.4;
+  return Math.round(5 + 95 * swell * (0.5 + 0.5 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6 + 1))));
+});
+function RoomWave() {
+  const [ref, seen] = useSeen(0.4);
+  return <div ref={ref} className={cx("us-roomwave", seen && "is-in")} aria-hidden="true">{ROOM.map((h, i) => <i key={i} style={{ height: `${h}%`, "--d": Math.round(Math.abs(i - 31.5)) }} />)}</div>;
 }
 
 /* Words light up one after another when the line comes on screen. */
@@ -333,7 +355,7 @@ export default function UsLanding() {
             <div className="us-videos" tabIndex={0} role="region" aria-label="Student testimonial videos">
               {(allStories ? STORIES : STORIES.slice(0, 3)).map(({ id, name, about, quote }) => (
                 <figure key={id}>
-                  <div className="us-embed"><YouTubeEmbed id={id} title={`${name}'s testimonial`} /></div>
+                  <div className="us-embed"><ClickVideo id={id} title={`${name}'s testimonial`} label={`Play video: ${name}'s testimonial`}><small>Watch</small><strong>{name}</strong><Wave shape="clear" /></ClickVideo></div>
                   <figcaption>
                     <blockquote>“{quote}”</blockquote>
                     <cite><b>{name}</b><span>{about}</span></cite>
@@ -392,8 +414,8 @@ export default function UsLanding() {
         </section>
 
         <section className="us-room">
-          <img src="/us/room.webp" alt="Marouane speaking to a full room" width="1280" height="720" loading="lazy" decoding="async" />
           <div className="us-sec">
+            <RoomWave />
             <SpokenLine em="The room listens.">You speak.</SpokenLine>
             <Reveal delay={500}><p>It starts in one meeting. Then it follows you into the interview, the negotiation and the conversations at home. When you trust your voice, you stop holding yourself back.</p></Reveal>
           </div>
