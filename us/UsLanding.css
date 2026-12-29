@@ -313,11 +313,30 @@ html:has(.us) { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-
 .us-group figcaption { margin-top: 10px; color: var(--dim); font-size: .9rem; }
 .us-more { display: flex; justify-content: center; margin: 26px auto 0 !important; }
 
-/* struggles */
-.us-shift { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 40px !important; }
-.us-shift li { padding-top: 22px; border-top: 2px solid var(--gold); }
-.us-now { color: var(--text); font: italic 400 1.25rem/1.45 var(--display); text-wrap: pretty; }
-.us-shift h3 { margin-top: 14px; color: var(--gold-2); font-size: 1.4rem; }
+/* struggles: each habit as a voice wave, now and after practice */
+.us-shift { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px !important; }
+.us-shift li, .us-shift .us-reveal { display: flex; flex-direction: column; }
+.us-shift li { overflow: hidden; border: 1px solid var(--line-2); border-radius: 20px; }
+.us-shift .us-reveal { flex: 1; }
+.us-before, .us-after { padding: 22px 24px 24px; }
+.us-before { flex: 1; background: var(--surface); }
+.us-after { min-height: 236px; background: var(--gold); color: #1b170b; }
+.us-shift small { font-size: .86rem; font-weight: 600; color: var(--dim); }
+.us-shift .us-after small { color: #3d3310; }
+.us-wave { display: flex; align-items: center; gap: 3px; height: 56px; margin: 8px 0 16px; }
+.us-wave i { flex: 1; border-radius: 4px; background: #77715f; }
+.us-after .us-wave i { background: #1b170b; }
+.us-now { color: var(--text); font: italic 400 1.22rem/1.45 var(--display); text-wrap: pretty; }
+.us .us-shift h3 { margin-bottom: 4px; color: #14110a; font-size: 1.5rem; }
+
+/* closing line */
+.us-close { background: var(--gold); text-align: center; }
+.us-close h2 { max-width: 15em; margin: 0 auto 30px; color: #14110a; font-size: clamp(2.2rem, 5.4vw, 4rem); }
+.us .us-close h2 em { display: block; color: #14110a; }
+.us-close .us-btn { background: #111; color: var(--gold-2); box-shadow: none; }
+.us-close .us-btn:hover { background: #000; }
+.us-close .us-link { display: flex; justify-content: center; margin-top: 10px; color: #14110a; text-decoration-color: #14110a; }
+.us .us-close a:focus-visible { outline-color: #111; }
 
 /* method */
 .us-skills { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 26px !important; }
@@ -342,17 +361,26 @@ html:has(.us) { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-
 .us-call li::before { content: counter(call); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--gold); border-radius: 50%; color: var(--gold); font-weight: 600; }
 .us-call b { display: block; color: var(--bright); font-weight: 600; }
 .us .us-years { color: var(--gold-2); font-weight: 600; }
-.us .us-ask { margin: -18px 0 34px; color: var(--dim); }
+.us .us-ask { margin: -18px 0 0; color: var(--dim); }
 .us-ask a { display: inline-block; padding: 10px 0; color: var(--gold); }
 
 @media (max-width: 980px) {
   .us-group { grid-template-columns: 1fr; gap: 26px; }
-  .us-shift { grid-template-columns: 1fr; gap: 24px; }
+  .us-shift { grid-template-columns: 1fr; gap: 18px; }
 }
 @media (max-width: 760px) {
-  .us-shift { margin-top: 26px !important; }
-  .us-shift li { padding-top: 16px; }
-  .us-shift h3 { margin-top: 6px; }
+  .us .us-shift { display: flex; gap: 14px; margin: 26px -20px 0 !important; padding-inline: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 20px; scrollbar-width: none; }
+  .us-shift::-webkit-scrollbar { display: none; }
+  .us-shift li { flex: 0 0 82%; scroll-snap-align: start; }
+  .us-before, .us-after { padding: 16px 18px 18px; }
+  .us-after { min-height: 0; }
+  .us-wave { height: 40px; margin: 6px 0 10px; }
+  .us-close .us-btn { width: 100%; }
+  /* Someone who taps "Book a free call" sees the calendar first; what happens on the call comes after it. */
+  .us-book-copy { display: contents; }
+  .us-book-copy > * { margin-inline: 20px; }
+  .us-book-panel { order: 1; }
+  .us-call-title, .us-call, .us .us-freeline { order: 2; margin-inline: 20px !important; }
   .us-steps { padding: 22px 16px; }
   .us-packs { gap: 30px; margin-top: 40px; }
 }

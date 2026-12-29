@@ -173,6 +173,17 @@ function CoachVideo() {
   );
 }
 
+/* What a voice looks like: arriving late, tangled, going blank, and clear with calm pauses. Bar heights in %. */
+const WAVES = {
+  late: [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 14, 26, 20, 10],
+  tangled: [30, 90, 14, 70, 100, 22, 60, 12, 84, 40, 96, 18, 52, 78, 10, 92, 34, 66, 16, 100, 44, 12, 74, 28],
+  blank: [40, 64, 52, 30, 16, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 12, 8, 6],
+  clear: [44, 72, 96, 80, 54, 8, 8, 50, 78, 100, 86, 62, 40, 8, 8, 56, 84, 100, 90, 70, 48, 30, 16, 8],
+};
+function Wave({ shape }) {
+  return <div className="us-wave" aria-hidden="true">{WAVES[shape].map((h, i) => <i key={i} style={{ height: `${h}%` }} />)}</div>;
+}
+
 export default function UsLanding() {
   const [packId, setPackId] = useState(null);
   const [sticky, setSticky] = useState(false);
@@ -302,9 +313,14 @@ export default function UsLanding() {
             <h2>Sound <em>familiar?</em></h2>
             <p className="us-sub">You already know your subject. What you need is practice saying it when it counts.</p>
           </Reveal>
-          <ul className="us-shift">
-            {STRUGGLES.map(([now, title]) => (
-              <li key={title}><Reveal><p className="us-now">{now}</p><h3>{title}</h3></Reveal></li>
+          <ul className="us-shift" tabIndex={0} aria-label="Common speaking problems and what changes with practice">
+            {STRUGGLES.map(([now, title, how, shape], i) => (
+              <li key={title}>
+                <Reveal delay={i * 90}>
+                  <div className="us-before"><small>Now</small><Wave shape={shape} /><p className="us-now">{now}</p></div>
+                  <div className="us-after"><small>After practice</small><Wave shape="clear" /><h3>{title}</h3><p>{how}</p></div>
+                </Reveal>
+              </li>
             ))}
           </ul>
         </section>
@@ -425,7 +441,14 @@ export default function UsLanding() {
               {FAQS.map(([q, a]) => <details key={q}><summary>{q}<i aria-hidden="true">+</i></summary><p>{a}</p></details>)}
             </div>
             <p className="us-ask">Have another question? Ask Marouane at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
-            <BookLink placement="faq" className="us-btn--big">{CTA}</BookLink>
+          </div>
+        </section>
+
+        <section className="us-close">
+          <div className="us-sec">
+            <h2>Next time you have the answer, <em>be the one who says it.</em></h2>
+            <BookLink placement="closing" className="us-btn--big">{CTA}</BookLink>
+            <a href="#packages" className="us-link">Or choose a package</a>
           </div>
         </section>
       </main>

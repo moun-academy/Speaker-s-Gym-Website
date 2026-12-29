@@ -4,11 +4,11 @@ export const CTA = "Book a free strategy call";
 
 export { PACKAGES, perHour } from "./packages.js";
 
-/* [what it feels like, what you train instead] */
+/* [what it feels like, what you train instead, how it changes, voice-wave shape before] */
 export const STRUGGLES = [
-  ["You wait for the right moment to speak. Then the meeting ends.", "Speak up early"],
-  ["It is clear in your head. It comes out tangled.", "Explain it clearly"],
-  ["Someone asks, “What do you think?” and your mind goes blank.", "Think on the spot"],
+  ["You wait for the right moment to speak. Then the meeting ends.", "Speak up early", "Make your point while it can still shape the decision.", "late"],
+  ["It is clear in your head. It comes out tangled.", "Explain it clearly", "Lead with the point, back it up, and stop when it lands.", "tangled"],
+  ["Someone asks, “What do you think?” and your mind goes blank.", "Think on the spot", "Take a calm pause and answer with a structure you trust.", "blank"],
 ];
 
 /* Fictional exercises. `after` follows PREP: Point, Reason, Example, Point. */
