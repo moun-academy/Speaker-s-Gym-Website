@@ -171,6 +171,19 @@ html:has(.us) { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-
 .us-price b { display: block; color: var(--bright); font-size: 1.12rem; }
 .us-price small { display: block; font-size: .86rem; }
 .us-next-step { margin-top: 12px !important; text-wrap: balance; color: var(--dim); font-size: .9rem; text-align: center; }
+.us-packs + .us-next-step { margin-top: 28px !important; font-size: 1rem; }
+.us-first-call { align-self: center; display: inline-flex; align-items: center; min-height: 48px; margin-top: 6px; }
+.us-alert { margin-top: 28px !important; padding: 16px 18px; border: 1px solid var(--gold); border-radius: 12px; background: var(--surface); color: var(--bright); }
+.us-alert a { color: var(--gold); }
+.us button[aria-disabled="true"] { opacity: .75; cursor: progress; }
+/* after a purchase */
+.us-paid { display: grid; min-height: 100vh; place-items: center; padding: 48px 20px; }
+.us-paid > div { max-width: 620px; }
+.us-paid > div > img { margin: 0 0 24px; }
+.us-paid h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.12; }
+.us-paid-order { margin: 24px 0 !important; padding: 16px 0; border-block: 1px solid var(--line); color: var(--bright); }
+.us-paid ol { display: grid; gap: 14px; margin: 20px 0 28px; padding-left: 1.3em; list-style: decimal; line-height: 1.6; }
+.us-paid li::marker { color: var(--gold); font-weight: 700; }
 .us-guide { max-width: 760px; margin: 48px auto 0; }
 .us-guide h3 { font-size: 1.4rem; text-align: center; }
 .us-guide dl { margin-top: 14px; border-top: 1px solid var(--line); }
@@ -204,6 +217,10 @@ html:has(.us) { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-
 .us-picked:empty { display: none; }
 .us-picked { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 0 4px 14px; padding: 12px 6px 12px 16px; border-radius: 10px; background: rgba(217,192,111,.1); font-size: .95rem; line-height: 1.45; }
 .us-picked b { display: block; color: var(--gold-2); }
+.us-picked { flex-wrap: wrap; row-gap: 0; }
+.us-picked p { flex: 1 1 0; min-width: 0; }
+.us-picked form { flex-basis: 100%; }
+.us-picked form button { padding-left: 0; }
 .us-picked button { flex: none; min-height: 44px; padding: 8px 12px; color: var(--gold); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .us-cal-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 4px 4px 14px; }
 .us-cal-bar p { color: var(--dim); font-size: .92rem; line-height: 1.45; }
@@ -324,3 +341,5 @@ html:has(.us) { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-
 }
 /* On larger screens a long list of times scrolls inside the calendar instead of stretching the page. */
 @media (min-width: 761px) { .us-cal { max-height: 860px; } }
+
+.us-paid p .us-link { display: inline; min-height: 0; padding: 0; }

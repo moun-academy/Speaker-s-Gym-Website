@@ -1,56 +1,8 @@
-/* All copy and prices for the US landing page (/us). Edit words and prices here. */
+/* All copy and prices for the US landing page (/us). Edit words here. Packages and prices are in packages.js. */
 
 export const CTA = "Book a free strategy call";
 
-/* The one source for US names, hours, prices and the booking summary. Prices are totals in USD. */
-export const PACKAGES = [
-  {
-    id: "speak-up",
-    name: "Speak Up in Meetings",
-    hours: 4,
-    price: 300,
-    fit: "You have the idea, but wait too long to say it",
-    forWho: "For someone who has an idea but waits too long to say it.",
-    items: [
-      "Turn a rambling update into a 60-second recommendation using PREP.",
-      "Use volume, pace, pitch and pauses to make the main point land.",
-      "Practice entering a discussion early and answering a follow-up.",
-      "Take one manageable speaking challenge into a real meeting.",
-    ],
-  },
-  {
-    id: "lead",
-    name: "Lead the Conversation",
-    hours: 8,
-    price: 550,
-    badge: "Recommended",
-    fit: "You speak, but lose your footing when others push back",
-    forWho: "For someone who needs to guide a discussion when others push back.",
-    plus: "Everything in the four-hour package, plus four hours to practice under pressure.",
-    items: [
-      "Use eye contact, posture and gestures to support your message.",
-      "Role-play interruptions, objections and respectful disagreement.",
-      "Practice pausing, recovering when you lose your words and bringing the discussion back to a decision.",
-    ],
-  },
-  {
-    id: "present",
-    name: "Present and Persuade",
-    hours: 12,
-    price: 700,
-    badge: "Best value per hour",
-    fit: "You are presenting to clients, leadership or a larger room",
-    forWho: "For someone presenting to clients, leadership or a larger audience.",
-    plus: "Everything in the eight-hour package, plus four hours to prepare a presentation for $150 more.",
-    items: [
-      "Turn technical details into a story your audience can follow.",
-      "Build an opening that earns attention and close with a clear request.",
-      "Rehearse a full presentation, handle tough questions and retry difficult sections with feedback.",
-    ],
-  },
-];
-
-export const perHour = (p) => `$${(p.price / p.hours).toFixed(2).replace(/\.00$/, "")}/hour`;
+export { PACKAGES, perHour } from "./packages.js";
 
 export const STRUGGLES = [
   ["You wait for the right moment to speak. Then the meeting ends.", "Speak up early", "Make your point while it can still shape the decision."],
@@ -154,8 +106,9 @@ export const COACH_VIDEO = { id: "kSHpN2U9GWI", title: "How to join a conversati
 export const FAQS = [
   ["How does private coaching work?", "Every hour is live, online and 1-on-1 with Marouane. You speak, you get a specific correction, and you try it again. Then you take one manageable step into a real meeting, and we review what happened."],
   ["What can I bring to a session?", "A meeting, client call, presentation or question you are preparing for. If the details are confidential, use a fictional version. We can practice the same skill without them."],
-  ["How are the hours scheduled?", "You and Marouane agree on session times together. Bring your calendar and any deadline to the strategy call, so you can check the timing before you decide."],
+  ["How are the hours scheduled?", "You and Marouane agree on session times together. If you have a deadline, book the free call before you buy, so you can check the timing together."],
   ["Which time zone are the times in?", "Yours. The calendar uses the time zone on your device, and you can change it in the calendar."],
-  ["Which package should I choose?", "If you hold back in meetings, start with 4 hours. If you lose your footing when others push back, look at 8. If you have a presentation to prepare, look at 12. You do not have to decide before the call."],
-  ["What is free, and what is paid?", "The 30-minute strategy call is free and needs no card. Coaching packages are paid separately, starting at $300 USD in total. Booking the call does not commit you to a package."],
+  ["Which package should I choose?", "If you hold back in meetings, start with 4 hours. If you lose your footing when others push back, look at 8. If you have a presentation to prepare, look at 12. If you are not sure, book the free call and decide after it."],
+  ["Do I need the free call before I buy?", "No. If you know what you need, you can buy a package right away. If you want to talk it through first, book the free 30-minute call. It needs no card and does not commit you to a package."],
+  ["What happens after I buy?", "You pay once, in US dollars, on Stripe’s secure payment page. Then you and Marouane agree on your session times by email, and you start with the situation you want to handle first."],
 ];

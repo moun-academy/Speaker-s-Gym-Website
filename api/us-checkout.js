@@ -1,0 +1,97 @@
+import { Stripe } from "stripe";
+import { PACKAGES } from "../us/packages.js";
+
+/* Direct purchase for the /us page only.
+   POST (a plain form on the page) opens Stripe's own payment page for one US package.
+   GET ?session_id=... tells the confirmation screen whether Stripe really received the payment.
+   Prices come from us/packages.js on the server, so a visitor cannot change the amount. */
+
+const SESSION_ID = /^cs_(test|live)_[A-Za-z0-9]{10,200}$/;
+const TRACKING = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+
+function readBody(body) {
+  if (!body) return {};
+  if (typeof body === "string") return Object.fromEntries(new URLSearchParams(body));
+  return body;
+}
+
+// Preview deployments must never take real money, even if a live key is set there by mistake.
+export function stripeKey(env) {
+  const key = env.STRIPE_SECRET_KEY || "";
+  if (!key || (env.VERCEL_ENV === "preview" && !/^(sk|rk)_test_/.test(key))) return null;
+  return key;
+}
+
+export function sessionParams(pack, body, origin) {
+  const metadata = { page: "us", package: pack.id, hours: String(pack.hours) };
+  for (const key of TRACKING) {
+    const value = String(body[key] || "").replace(/[^\w .:|-]/g, "").slice(0, 100);
+    if (value) metadata[key] = value;
+  }
+  return {
+    mode: "payment",
+    submit_type: "pay",
+    line_items: [{
+      quantity: 1,
+      price_data: {
+        currency: "usd",
+        unit_amount: pack.price * 100,
+        product_data: {
+          name: `${pack.name}: ${pack.hours} hours of private coaching`,
+          description: "Live, online and 1-on-1 with Marouane Al Mandri, The Speaker's Gym.",
+        },
+      },
+    }],
+    client_reference_id: `us_${pack.id}_${pack.hours}h`,
+    metadata,
+    payment_intent_data: { description: `US page: ${pack.name}, ${pack.hours} hours`, metadata },
+    custom_text: { submit: { message: "After you pay, you and Marouane agree on your session times by email." } },
+    success_url: `${origin}/us?paid={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${origin}/us#packages`,
+  };
+}
+
+export function createHandler({ env = process.env, connect = (key) => new Stripe(key, { apiVersion: "2026-03-25.dahlia" }) } = {}) {
+  return async function handler(request, response) {
+    response.setHeader("Cache-Control", "private, no-store");
+    const key = stripeKey(env);
+
+    if (request.method === "GET") {
+      const id = String(request.query?.session_id || "");
+      if (!SESSION_ID.test(id)) return response.status(400).json({ paid: false, error: "invalid_session" });
+      if (!key) return response.status(500).json({ paid: false, error: "stripe_not_configured" });
+      try {
+        const session = await connect(key).checkout.sessions.retrieve(id);
+        const pack = session.metadata?.page === "us" && PACKAGES.find((p) => p.id === session.metadata.package);
+        if (!pack) return response.status(404).json({ paid: false, error: "not_found" });
+        return response.status(200).json({ paid: session.payment_status === "paid", package: pack.id });
+      } catch (error) {
+        console.error("US checkout lookup failed:", error.message);
+        return response.status(502).json({ paid: false, error: "lookup_failed" });
+      }
+    }
+
+    if (request.method !== "POST") {
+      response.setHeader("Allow", "GET, POST");
+      return response.status(405).json({ error: "method_not_allowed" });
+    }
+
+    const go = (url) => {
+      response.setHeader("Location", url);
+      return response.status(303).end();
+    };
+    try {
+      const body = readBody(request.body);
+      const pack = PACKAGES.find((p) => p.id === body.package);
+      if (!key || !pack) throw new Error(key ? "unknown_package" : "stripe_not_configured");
+      const host = request.headers["x-forwarded-host"] || request.headers.host;
+      const session = await connect(key).checkout.sessions.create(sessionParams(pack, body, `https://${host}`));
+      return go(session.url);
+    } catch (error) {
+      console.error("US checkout failed:", error.message);
+      return go("/us?checkout=error#packages");
+    }
+  };
+}
+
+export default createHandler();

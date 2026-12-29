@@ -5,7 +5,7 @@ import HeroVideo from "../HeroVideo.jsx";
 import YouTubeEmbed from "../YouTubeEmbed.jsx";
 import { VIDEOS } from "../testimonials.js";
 import CalendlyInline from "./CalendlyInline.jsx";
-import { track } from "./track.js";
+import { track, trackCheckout } from "./track.js";
 import { COACH_VIDEO, CTA, DEMOS, FAQS, LEVELS, MISSION, PACKAGES, SKILLS, STAGES, STRUGGLES, TESTIMONIAL_CONTEXT, perHour } from "./content.js";
 import "./UsLanding.css";
 
@@ -36,6 +36,32 @@ function BookLink({ placement, children, className, pack, onClick }) {
     <a href="#book" className={cx("us-btn", className)} onClick={() => { track("book_call_click", { placement, package: pack }); onClick?.(); }}>
       {children}
     </a>
+  );
+}
+
+/* Goes straight to Stripe's own payment page for this package. A plain form, so it also works in the
+   Instagram and Facebook browsers and before the scripts finish. Ad tags travel with the order. */
+const AD_TAGS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+function BuyButton({ pack, className, children }) {
+  const [going, setGoing] = useState(false);
+  const query = new URLSearchParams(window.location.search);
+  // Coming back from Stripe with the Back button must not leave the button stuck.
+  useEffect(() => {
+    const reset = () => setGoing(false);
+    window.addEventListener("pageshow", reset);
+    return () => window.removeEventListener("pageshow", reset);
+  }, []);
+  const onSubmit = (e) => {
+    if (going) { e.preventDefault(); return; }
+    setGoing(true);
+    trackCheckout(pack);
+  };
+  return (
+    <form action="/api/us-checkout" method="post" onSubmit={onSubmit}>
+      <input type="hidden" name="package" value={pack.id} />
+      {AD_TAGS.filter((k) => query.get(k)).map((k) => <input type="hidden" key={k} name={k} value={query.get(k)} />)}
+      <button type="submit" className={className} aria-disabled={going}>{going ? "Opening secure payment…" : children}</button>
+    </form>
   );
 }
 
@@ -149,8 +175,16 @@ export default function UsLanding() {
   const heroRef = useRef(null);
   const packsRef = useRef(null);
   const bookRef = useRef(null);
+  const checkoutFailed = new URLSearchParams(window.location.search).get("checkout") === "error";
   const pack = PACKAGES.find((p) => p.id === packId);
   const note = pack ? `I'm interested in ${pack.name} (${pack.hours} hours). My situation: ` : "";
+
+  // The page is drawn after the browser looks for #packages, so go there now (for example, back from Stripe).
+  useEffect(() => {
+    if (!/^#[\w-]+$/.test(window.location.hash)) return;
+    if (window.location.hash === "#book") setWantsCall(true);
+    document.querySelector(window.location.hash)?.scrollIntoView({ behavior: "instant" });
+  }, []);
 
   // The phone bar shows only after the hero, and never over the calendar.
   useEffect(() => {
@@ -313,8 +347,9 @@ export default function UsLanding() {
         <section className="us-sec" id="packages" ref={packsRef}>
           <Reveal>
             <h2>What do you need to <em>be ready for?</em></h2>
-            <p className="us-sub">Every hour is private, live and online with Marouane. Prices are totals in US dollars.</p>
+            <p className="us-sub">Every hour is private, live and online with Marouane. Buy now if you know what you need, or talk it through on a free call first.</p>
           </Reveal>
+          {checkoutFailed && <p className="us-alert" role="alert">The payment page did not open, and you have not been charged. Please try again, or email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>}
           <div className="us-packs">
             {PACKAGES.map((p) => (
               <Reveal key={p.id}>
@@ -328,14 +363,17 @@ export default function UsLanding() {
                   </div>
                   {p.plus && <p className="us-incl">{p.plus}</p>}
                   <ul>{p.items.map((t) => <li key={t}><Check />{t}</li>)}</ul>
-                  <BookLink placement="package" pack={p.id} onClick={() => choose(p.id, "card")} className={cx("us-btn--full", p.id !== "lead" && "us-btn--line")}>
-                    {CTA}<span className="us-sr"> about {p.name}</span>
-                  </BookLink>
-                  <p className="us-next-step">Next step is a free call. You pay nothing today.</p>
+                  <BuyButton pack={p} className={cx("us-btn us-btn--full", p.id !== "lead" && "us-btn--line")}>
+                    Buy {p.hours} hours for ${p.price}<span className="us-sr">, {p.name}</span>
+                  </BuyButton>
+                  <a href="#book" className="us-link us-first-call" onClick={() => { track("book_call_click", { placement: "package", package: p.id }); choose(p.id, "card"); }}>
+                    Book a free call first<span className="us-sr"> about {p.name}</span>
+                  </a>
                 </article>
               </Reveal>
             ))}
           </div>
+          <p className="us-next-step">One payment in US dollars on Stripe’s secure page. The free call needs no card.</p>
           <Reveal>
             <div className="us-guide">
               <h3>Not sure which one fits?</h3>
@@ -375,6 +413,7 @@ export default function UsLanding() {
                 <>
                   <p><b>{pack.name}</b>{pack.hours} hours, ${pack.price} USD total. You are booking the free call, not buying.</p>
                   <button type="button" onClick={() => choose(null)}>Clear</button>
+                  <BuyButton pack={pack}>Skip the call and buy now</BuyButton>
                 </>
               )}
             </div>
