@@ -215,7 +215,7 @@ export default function Zlin() {
         <Reveal>
           <p className="s-label">Now in Zlín</p>
           <h2 className="s-title">After years in Dubai and Montréal, <em>The Speaker&apos;s Gym comes to Zlín.</em></h2>
-          <p className="s-sub">Six years of coaching in two of the world&apos;s most international cities. Now in person, in your city.</p>
+          <p className="s-sub">Over a decade of coaching in two of the world&apos;s most international cities. Now in person, in your city.</p>
         </Reveal>
         <Reveal>
           <ol className="z-route" aria-label="Dubai, then Montréal, now Zlín">
@@ -271,11 +271,11 @@ export default function Zlin() {
             <div className="z-coach-text">
               <p className="s-label s-label--left">Your communication coach</p>
               <h2>Marouane <em>Al Mandri</em></h2>
-              <p className="z-lede">I&apos;m a communication coach with six years of experience.</p>
+              <p className="z-lede">I&apos;m a communication coach with over a decade of experience.</p>
               <p>I turn shy people into confident communicators. Not with tricks, but by changing how they structure their thoughts, and how they think about what they are about to say.</p>
               <p>I watch how you speak, and tell you the one thing to fix next.</p>
               <ul className="z-creds">
-                <li><Check /><span><b>Six years</b> of coaching experience</span></li>
+                <li><Check /><span><b>Over a decade</b> of coaching experience</span></li>
                 <li><Check /><span>Founder of <b>The Speaker's Gym</b> and its app</span></li>
                 <li><Check /><span>Creator of the <b>MOUN Academy</b> course</span></li>
                 <li><Check /><span>Now coaching in person in <b>Zlín</b></span></li>

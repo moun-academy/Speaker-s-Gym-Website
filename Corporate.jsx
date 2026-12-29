@@ -613,7 +613,7 @@ export default function Corporate() {
             <div>
               <p className="c-label c-label--left">Your coach</p>
               <h2 className="c-title c-title--left">Marouane Al Mandri</h2>
-              <p>Marouane has coached communication for 6 years, in Dubai, Montréal and the Czech Republic, in person and online.</p>
+              <p>Marouane has coached communication for over a decade, in Dubai, Montréal and the Czech Republic, in person and online.</p>
               <p>He built The Speaker's Gym on one belief: <b>communication is a skill, not a talent</b>, and skills can be trained. No generic tips. Structured practice, honest feedback and a system that works in real work situations.</p>
             </div>
           </Reveal>
