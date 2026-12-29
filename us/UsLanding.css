@@ -121,11 +121,6 @@ html:has(.us) { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-
 .us .us-cover { display: flex; flex-direction: column; background: radial-gradient(ellipse 90% 80% at 72% 30%, #342b13, #15130d 68%); color: #f4f1e8; text-align: left; }
 .us-cover small { color: #d9c06f; font-size: .82rem; font-weight: 600; }
 .us-cover strong { font: 600 1.7rem/1.15 var(--display); text-wrap: balance; }
-.us-embed .us-cover { justify-content: flex-end; padding: 18px 20px; }
-.us-embed .us-cover > small, .us-embed .us-cover > strong { position: relative; z-index: 1; max-width: 62%; }
-.us-embed .us-wave { position: absolute; inset: 8px 20px 44%; height: auto; margin: 0; opacity: .3; }
-.us-embed .us-wave i { background: #d9c06f; }
-.us-embed .yt-play { top: auto; right: 18px; bottom: 16px; left: auto; width: 56px; height: 56px; margin: 0; }
 .us-short .us-cover { padding: 24px 20px; gap: 8px; }
 .us-short .us-cover strong { font-size: 1.36rem; }
 .us .us-short img { position: absolute; right: -5%; bottom: 0; left: auto; width: 110%; max-width: none; height: auto; opacity: 1; }

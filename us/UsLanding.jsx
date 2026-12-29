@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import brandLogo from "../Logo.webp";
 import marouanePhoto from "../Marouane.webp";
 import HeroVideo from "../HeroVideo.jsx";
-import "../YouTubeEmbed.css";
+import YouTubeEmbed from "../YouTubeEmbed.jsx";
 import groupPhoto from "../hero-video-thumbnail.webp";
 import { VIDEOS } from "../testimonials.js";
 import CalendlyInline from "./CalendlyInline.jsx";
@@ -150,7 +150,7 @@ function Ladder() {
   );
 }
 
-/* Drawn covers, never stills from the videos. YouTube loads only after a click. */
+/* A drawn cover for the lesson video. YouTube loads only after a click. */
 function ClickVideo({ id, title, params, label, children }) {
   const [play, setPlay] = useState(false);
   if (play) {
@@ -355,7 +355,7 @@ export default function UsLanding() {
             <div className="us-videos" tabIndex={0} role="region" aria-label="Student testimonial videos">
               {(allStories ? STORIES : STORIES.slice(0, 3)).map(({ id, name, about, quote }) => (
                 <figure key={id}>
-                  <div className="us-embed"><ClickVideo id={id} title={`${name}'s testimonial`} label={`Play video: ${name}'s testimonial`}><small>Watch</small><strong>{name}</strong><Wave shape="clear" /></ClickVideo></div>
+                  <div className="us-embed"><YouTubeEmbed id={id} title={`${name}'s testimonial`} /></div>
                   <figcaption>
                     <blockquote>“{quote}”</blockquote>
                     <cite><b>{name}</b><span>{about}</span></cite>
