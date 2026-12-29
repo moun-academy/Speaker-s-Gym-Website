@@ -87,6 +87,13 @@ export const STAGES = [
   ["Lead the discussion", 7, 10],
 ];
 
+/* What happens on the free call. */
+export const CALL_STEPS = [
+  ["Bring one real situation.", "A meeting, presentation or question you’re preparing for."],
+  ["Find where you get stuck.", "You and Marouane work out what gets in the way."],
+  ["Leave knowing what to practice first.", "And which package fits, if you want to continue."],
+];
+
 /* Where each testimonial comes from, based only on what the person says on camera. */
 export const TESTIMONIAL_CONTEXT = {
   AmX2dVv8qcM: "MOUN Academy course",

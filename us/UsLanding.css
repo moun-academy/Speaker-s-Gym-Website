@@ -335,6 +335,16 @@ html:has(.us) { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-
 .us-details .us-incl { margin-top: 6px !important; }
 .us-details ul { margin: 6px 0 0; }
 
+/* free call steps, experience line, question line */
+.us .us-call-title { margin-top: 24px; font: 600 1.05rem/1.4 'DM Sans', sans-serif; }
+.us-call { counter-reset: call; margin-top: 14px !important; }
+.us-call li { counter-increment: call; position: relative; padding: 0 0 18px 48px; color: var(--dim); line-height: 1.5; }
+.us-call li::before { content: counter(call); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--gold); border-radius: 50%; color: var(--gold); font-weight: 600; }
+.us-call b { display: block; color: var(--bright); font-weight: 600; }
+.us .us-years { color: var(--gold-2); font-weight: 600; }
+.us .us-ask { margin: -18px 0 34px; color: var(--dim); }
+.us-ask a { display: inline-block; padding: 10px 0; color: var(--gold); }
+
 @media (max-width: 980px) {
   .us-group { grid-template-columns: 1fr; gap: 26px; }
   .us-shift { grid-template-columns: 1fr; gap: 24px; }

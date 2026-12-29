@@ -7,7 +7,7 @@ import groupPhoto from "../hero-video-thumbnail.webp";
 import { VIDEOS } from "../testimonials.js";
 import CalendlyInline from "./CalendlyInline.jsx";
 import { track, trackCheckout } from "./track.js";
-import { COACH_VIDEO, CTA, DEMOS, FAQS, LEVELS, PACKAGES, SKILLS, STAGES, STORY_ORDER, STRUGGLES, TESTIMONIAL_CONTEXT, perHour } from "./content.js";
+import { CALL_STEPS, COACH_VIDEO, CTA, DEMOS, FAQS, LEVELS, PACKAGES, SKILLS, STAGES, STORY_ORDER, STRUGGLES, TESTIMONIAL_CONTEXT, perHour } from "./content.js";
 import "./UsLanding.css";
 
 const cx = (...c) => c.filter(Boolean).join(" ");
@@ -263,8 +263,8 @@ export default function UsLanding() {
           </div>
           <ul className="us-proof">
             <li><b>200+</b>professionals trained</li>
+            <li><b>6 years</b>coaching communication</li>
             <li><b>1-on-1</b>every hour, live with Marouane</li>
-            <li><b>10</b>levels of real-world practice</li>
           </ul>
         </section>
 
@@ -298,7 +298,10 @@ export default function UsLanding() {
         </section>
 
         <section className="us-sec" id="struggles">
-          <Reveal><h2>Sound <em>familiar?</em></h2></Reveal>
+          <Reveal>
+            <h2>Sound <em>familiar?</em></h2>
+            <p className="us-sub">You already know your subject. What you need is practice saying it when it counts.</p>
+          </Reveal>
           <ul className="us-shift">
             {STRUGGLES.map(([now, title]) => (
               <li key={title}><Reveal><p className="us-now">{now}</p><h3>{title}</h3></Reveal></li>
@@ -367,7 +370,7 @@ export default function UsLanding() {
               </Reveal>
             ))}
           </div>
-          <p className="us-next-step">One payment in US dollars on Stripe’s secure page. The free call needs no card.</p>
+          <p className="us-next-step">One payment in US dollars on Stripe’s secure page. No subscription.</p>
         </section>
 
         <section className="us-band">
@@ -375,6 +378,7 @@ export default function UsLanding() {
             <Reveal><CoachVideo /></Reveal>
             <Reveal delay={100}>
               <h2>Hi, I'm Marouane.</h2>
+              <p className="us-years">6 years coaching communication in Dubai, Montréal and the Czech Republic, in person and online.</p>
               <p>I know what it feels like to have the knowledge but struggle to say it clearly. To freeze in meetings, ramble under pressure, or go unnoticed.</p>
               <p>I built The Speaker's Gym because <b>communication is a skill, not a talent</b>. No generic tips. No “just be confident.” Just structured practice, honest feedback and a system that works in real situations.</p>
             </Reveal>
@@ -385,8 +389,11 @@ export default function UsLanding() {
           <div className="us-sec us-book">
           <div className="us-book-copy">
             <h2>What’s the next conversation <em>you want to get right?</em></h2>
-            <p className="us-sub">Bring a meeting, presentation, or question you’re preparing for. In 30 minutes, we’ll find where you get stuck, choose what to practice first, and see which package fits.</p>
-            <p className="us-freeline"><b>Free strategy call.</b> 30 minutes on video. No card needed.</p>
+            <h3 className="us-call-title">Your free 30-minute call</h3>
+            <ol className="us-call">
+              {CALL_STEPS.map(([t, d]) => <li key={t}><b>{t}</b>{d}</li>)}
+            </ol>
+            <p className="us-freeline">On video. No card needed, and you don’t have to buy anything.</p>
           </div>
           <div className="us-book-panel">
             <fieldset>
@@ -417,6 +424,7 @@ export default function UsLanding() {
             <div>
               {FAQS.map(([q, a]) => <details key={q}><summary>{q}<i aria-hidden="true">+</i></summary><p>{a}</p></details>)}
             </div>
+            <p className="us-ask">Have another question? Ask Marouane at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
             <BookLink placement="faq" className="us-btn--big">{CTA}</BookLink>
           </div>
         </section>
