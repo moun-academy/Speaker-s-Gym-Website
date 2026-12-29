@@ -43,6 +43,7 @@ export default function UsPaid({ session }) {
               <li>Email Marouane the times that usually work for you, with your time zone.</li>
               <li>Add the meeting, call or presentation you want to handle first. Leave out anything confidential.</li>
               <li>Agree on your session times together by email.</li>
+              <li>Watch your inbox for access to the app, the community, the course and your portal.</li>
             </ol>
             <a className="us-btn us-btn--big" href={mail}>Email Marouane your times</a>
             <p className="us-sub">Or write to <a href={mail} className="us-link">{EMAIL}</a>.</p>

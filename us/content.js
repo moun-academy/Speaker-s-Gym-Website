@@ -2,7 +2,7 @@
 
 export const CTA = "Book a free strategy call";
 
-export { PACKAGES, perHour } from "./packages.js";
+export { PACKAGES } from "./packages.js";
 
 /* [what it feels like, what you train instead, how it changes, voice-wave shape before] */
 export const STRUGGLES = [
@@ -87,6 +87,21 @@ export const STAGES = [
   ["Lead the discussion", 7, 10],
 ];
 
+/* What every package includes, from the 1-on-1 program on the other pages. [icon, title, detail] */
+export const INCLUDED = [
+  ["feedback", "Personal feedback from Marouane", "On your sessions, the practice you post and the real moments you try it in."],
+  ["app", "The Speaker’s Gym app", "One year of daily speaking practice, with AI feedback."],
+  ["community", "The private community", "One year with people on the same journey, plus the WhatsApp group and member meetups."],
+  ["portal", "Your own portal", "Your plan, your practice and your progress in one place."],
+  ["course", "The full MOUN Academy course", "One year of access to the three-hour course."],
+  ["plan", "A roadmap built around you", "Your goals, your workplace and your next real step."],
+];
+/* The short version on each package card. */
+export const CARD_INCLUDES = ["Marouane’s personal feedback", "Speaker’s Gym app, with AI", "Community and WhatsApp", "Your portal and full course"];
+
+/* The moving line under the hero. */
+export const MOMENTS = ["Team meetings", "Client calls", "Job interviews", "Leadership updates", "Presentations", "Negotiations", "Tough questions", "Networking"];
+
 /* What happens on the free call. */
 export const CALL_STEPS = [
   ["Bring one real situation.", "A meeting, presentation or question you’re preparing for."],
@@ -117,5 +132,6 @@ export const FAQS = [
   ["Which time zone are the times in?", "Yours. The calendar uses the time zone on your device, and you can change it in the calendar."],
   ["Which package should I choose?", "If you hold back in meetings, start with 4 hours. If you lose your footing when others push back, look at 8. If you have a presentation to prepare, look at 12. If you are not sure, book the free call and decide after it."],
   ["Do I need the free call before I buy?", "No. If you know what you need, you can buy a package right away. If you want to talk it through first, book the free 30-minute call. It needs no card and does not commit you to a package."],
-  ["What happens after I buy?", "You pay once, in US dollars, on Stripe’s secure payment page. Then you and Marouane agree on your session times by email, and you start with the situation you want to handle first."],
+  ["What is included besides the sessions?", "Every package comes with personal feedback from Marouane, one year of the Speaker’s Gym app with AI feedback, one year in the private community and WhatsApp group, one year of the MOUN Academy course, your own portal and a roadmap built around you."],
+  ["What happens after I buy?", "You pay once, in US dollars, on Stripe’s secure payment page. Your access details come by email. You and Marouane agree on your session times, and you start with the situation you want to handle first."],
 ];

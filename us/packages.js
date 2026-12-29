@@ -35,7 +35,7 @@ export const PACKAGES = [
     name: "Present and Persuade",
     hours: 12,
     price: 700,
-    badge: "Best value per hour",
+    badge: "Most complete",
     fit: "You are presenting to clients, leadership or a larger room",
     forWho: "For someone presenting to clients, leadership or a larger audience.",
     plus: "Everything in the eight-hour package, plus four hours to prepare a presentation for $150 more.",
@@ -46,5 +46,3 @@ export const PACKAGES = [
     ],
   },
 ];
-
-export const perHour = (p) => `$${(p.price / p.hours).toFixed(2).replace(/\.00$/, "")}/hour`;

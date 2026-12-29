@@ -7,13 +7,15 @@ import groupPhoto from "../hero-video-thumbnail.webp";
 import { VIDEOS } from "../testimonials.js";
 import CalendlyInline from "./CalendlyInline.jsx";
 import { track, trackCheckout } from "./track.js";
-import { CALL_STEPS, COACH_VIDEO, CTA, DEMOS, FAQS, LEVELS, PACKAGES, SKILLS, STAGES, STORY_ORDER, STRUGGLES, TESTIMONIAL_CONTEXT, perHour } from "./content.js";
+import { CALL_STEPS, CARD_INCLUDES, COACH_VIDEO, CTA, DEMOS, FAQS, INCLUDED, LEVELS, MOMENTS, PACKAGES, SKILLS, STAGES, STORY_ORDER, STRUGGLES, TESTIMONIAL_CONTEXT } from "./content.js";
 import "./UsLanding.css";
 
 const cx = (...c) => c.filter(Boolean).join(" ");
 const STORIES = STORY_ORDER.map((id) => {
   const [, name, role, quote] = VIDEOS.find(([v]) => v === id);
-  return { id, name, quote, about: [TESTIMONIAL_CONTEXT[id], role].filter(Boolean).join(". ") };
+  // Seta's quote opens with a line about another club; the page uses the part about Marouane.
+  const short = quote.replace("I've learned a lot in this club. But what", "What");
+  return { id, name, quote: short, about: [TESTIMONIAL_CONTEXT[id], role].filter(Boolean).join(". ") };
 });
 const EMAIL = "marouane@speakers-gym.com";
 
@@ -181,7 +183,40 @@ const WAVES = {
   clear: [44, 72, 96, 80, 54, 8, 8, 50, 78, 100, 86, 62, 40, 8, 8, 56, 84, 100, 90, 70, 48, 30, 16, 8],
 };
 function Wave({ shape }) {
-  return <div className="us-wave" aria-hidden="true">{WAVES[shape].map((h, i) => <i key={i} style={{ height: `${h}%` }} />)}</div>;
+  return <div className="us-wave" aria-hidden="true">{WAVES[shape].map((h, i) => <i key={i} style={{ height: `${h}%`, "--i": i }} />)}</div>;
+}
+
+const ICONS = {
+  feedback: "M4 5h16v11H9l-5 4zM8 9h8M8 12h5",
+  app: "M7 3h10v18H7zM11 18h2M10 8v4M12 7v6M14 9v2",
+  community: "M9 11a3 3 0 100-6 3 3 0 000 6zM3 19c0-3 2.7-5 6-5s6 2 6 5M16 5.5a3 3 0 010 5.200M17.5 14.300c2.1.6 3.5 2.3 3.5 4.7",
+  portal: "M3 5h18v14H3zM3 9h18M7 13h5M7 16h8",
+  course: "M4 5h16v14H4zM10 9l5 3-5 3z",
+  plan: "M5 20V4M5 5h12l-2.5 3.500L17 12H5",
+};
+const Icon = ({ name }) => <svg className="us-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[name]} /></svg>;
+
+/* A slow moving line of the moments people prepare for. The list is there twice so the loop has no gap. */
+function Moments() {
+  return (
+    <div className="us-moments">
+      <p className="us-sr">Practice for: {MOMENTS.join(", ")}.</p>
+      <div aria-hidden="true">{[...MOMENTS, ...MOMENTS].map((m, i) => <span key={i}>{m}</span>)}</div>
+    </div>
+  );
+}
+
+/* Words light up one after another when the line comes on screen. */
+function SpokenLine({ children, em }) {
+  const [ref, seen] = useSeen(0.5);
+  const first = children.split(" ");
+  const line = (words, from) => words.map((w, i) => <i key={w} style={{ "--i": from + i }}>{w} </i>);
+  return (
+    <h2 ref={ref} className={cx("us-spoken", seen && "is-in")}>
+      <span>{line(first, 0)}</span>
+      <em>{line(em.split(" "), first.length)}</em>
+    </h2>
+  );
 }
 
 export default function UsLanding() {
@@ -273,11 +308,13 @@ export default function UsLanding() {
             </div>
           </div>
           <ul className="us-proof">
-            <li><b>200+</b>professionals trained</li>
-            <li><b>6 years</b>coaching communication</li>
-            <li><b>1-on-1</b>every hour, live with Marouane</li>
+            <li><b>Over a decade</b>coaching communication</li>
+            <li><b>3 countries</b>UAE, Canada, Czech Republic</li>
+            <li><b>1-on-1</b>every hour, with Marouane</li>
           </ul>
         </section>
+
+        <Moments />
 
         <section className="us-light" id="results">
           <div className="us-sec">
@@ -330,7 +367,7 @@ export default function UsLanding() {
             <Reveal>
               <h2>Try one correction. <em>Same idea, said clearly.</em></h2>
               <p className="us-sub">You answer, you get one specific note, and you go again. That is a session.</p>
-              <p className="us-hint us-hint--left">Fictional exercise. In coaching, we use your own situations.</p>
+              <p className="us-hint us-hint--left">Sample exercise. In coaching, we use your own situations.</p>
               <a href="#packages" className="us-link us-only-wide">Compare packages</a>
             </Reveal>
             <Reveal delay={100}>
@@ -354,6 +391,14 @@ export default function UsLanding() {
           </Reveal>
         </section>
 
+        <section className="us-room">
+          <img src="/us/room.webp" alt="Marouane speaking to a full room" width="1280" height="720" loading="lazy" decoding="async" />
+          <div className="us-sec">
+            <SpokenLine em="The room listens.">You speak.</SpokenLine>
+            <Reveal delay={500}><p>It starts in one meeting. Then it follows you into the interview, the negotiation and the conversations at home. When you trust your voice, you stop holding yourself back.</p></Reveal>
+          </div>
+        </section>
+
         <section className="us-sec" id="packages" ref={packsRef}>
           <Reveal>
             <h2>What do you need to <em>be ready for?</em></h2>
@@ -369,8 +414,12 @@ export default function UsLanding() {
                   <p className="us-for">{p.forWho}</p>
                   <div className="us-price">
                     <strong><sup>$</sup>{p.price}</strong>
-                    <span><b>{p.hours} hours</b>USD total<small>{perHour(p)}</small></span>
+                    <span><b>{p.hours} hours</b>USD total</span>
                   </div>
+                  <ul className="us-gets">
+                    <li><Check /><b>{p.hours} hours live, 1-on-1</b></li>
+                    {CARD_INCLUDES.map((t) => <li key={t}><Check />{t}</li>)}
+                  </ul>
                   <details className="us-details" open={wide}>
                     <summary>What you’ll practice<i aria-hidden="true">+</i></summary>
                     {p.plus && <p className="us-incl">{p.plus}</p>}
@@ -387,16 +436,29 @@ export default function UsLanding() {
             ))}
           </div>
           <p className="us-next-step">One payment in US dollars on Stripe’s secure page. No subscription.</p>
+
+          <div className="us-included">
+            <Reveal className="us-included-head">
+              <h3>More than sessions. <em>Included with every package.</em></h3>
+              <p className="us-sub">Marouane works with you live. Everything else keeps you moving in between.</p>
+              <figure><img src="/us/portal.webp" alt="The Speaker's Gym portal, showing today’s speaking practice" width="781" height="832" loading="lazy" decoding="async" /></figure>
+            </Reveal>
+            <ul>
+              {INCLUDED.map(([icon, title, text], i) => (
+                <li key={title}><Reveal delay={i * 80}><Icon name={icon} /><div><h4>{title}</h4><p>{text}</p></div></Reveal></li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         <section className="us-band">
           <div className="us-sec us-coach">
             <Reveal><CoachVideo /></Reveal>
             <Reveal delay={100}>
-              <h2>Hi, I'm Marouane.</h2>
-              <p className="us-years">6 years coaching communication in Dubai, Montréal and the Czech Republic, in person and online.</p>
-              <p>I know what it feels like to have the knowledge but struggle to say it clearly. To freeze in meetings, ramble under pressure, or go unnoticed.</p>
-              <p>I built The Speaker's Gym because <b>communication is a skill, not a talent</b>. No generic tips. No “just be confident.” Just structured practice, honest feedback and a system that works in real situations.</p>
+              <h2>Meet <em>Marouane Al Mandri.</em></h2>
+              <p className="us-years">Over a decade coaching communication in Dubai, Montréal and the Czech Republic, in person and online.</p>
+              <p>He works with professionals who have the knowledge and want to be heard: in meetings, in presentations and under pressure.</p>
+              <p>He built The Speaker's Gym on one belief: <b>communication is a skill, not a talent</b>. No generic tips. Structured practice, honest feedback and a system that works in real situations.</p>
             </Reveal>
           </div>
         </section>
