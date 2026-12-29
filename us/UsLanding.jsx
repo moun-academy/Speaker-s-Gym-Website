@@ -331,7 +331,7 @@ export default function UsLanding() {
           </div>
           <ul className="us-proof">
             <li><b>Over a decade</b>coaching communication</li>
-            <li><b>3 countries</b>UAE, Canada, Czech Republic</li>
+            <li><b>3 countries</b>Canada, UAE, Czech Republic</li>
             <li><b>1-on-1</b>every hour, with Marouane</li>
           </ul>
         </section>
