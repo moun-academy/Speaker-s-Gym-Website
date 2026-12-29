@@ -76,7 +76,9 @@ test("a Stripe failure sends the visitor back without a charge", async () => {
 test("the payment page carries the logo, and a refused logo never stops the sale", async () => {
   const f = fake();
   await createHandler({ env, connect: f.connect })(post({ package: "lead" }), res());
-  assert.equal(f.calls[0].branding_settings.logo.url, "https://www.speakers-gym.com/Logo.png");
+  assert.equal(f.calls[0].branding_settings.icon.url, "https://www.speakers-gym.com/Logo.png");
+
+  assert.deepEqual(f.calls[0].line_items[0].price_data.product_data.images, ["https://www.speakers-gym.com/Logo.png"]);
 
   const tries = [];
   const create = async (p) => {

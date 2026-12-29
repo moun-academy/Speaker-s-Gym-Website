@@ -23,11 +23,11 @@ export function stripeKey(env) {
 }
 
 /* The look of the US payment page only. The Stripe account's own branding and other checkouts stay as they are. */
-const LOGO = { type: "url", url: "https://www.speakers-gym.com/Logo.png" };
+const LOGO = "https://www.speakers-gym.com/Logo.png";
 const BRANDING = {
   display_name: "The Speaker's Gym",
-  logo: LOGO,
-  icon: LOGO,
+  // An icon keeps the name beside it. A `logo` would replace the name and shrink to 28px.
+  icon: { type: "url", url: LOGO },
   background_color: "#111111",
   button_color: "#d9c06f",
   border_style: "rounded",
@@ -61,6 +61,7 @@ export function sessionParams(pack, body, origin) {
         product_data: {
           name: `${pack.name}: ${pack.hours} hours of private coaching`,
           description: "Live, online and 1-on-1 with Marouane Al Mandri. Includes personal feedback, plus the Speaker's Gym app, community, MOUN Academy course and your own portal while you are enrolled.",
+          images: [LOGO],
         },
       },
     }],
