@@ -128,7 +128,11 @@ export default function CalendlyInline({ note, eager }) {
     const el = host.current;
     step.current = { ready: false, readyAt: 0, timeChosen: false, height: 0 };
     setStatus("loading");
-    const slow = window.setTimeout(() => { if (live && !step.current.ready) setStatus("slow"); }, SLOW_AFTER);
+    // Browsers pause a frame that is off screen, so only count the wait while the calendar can be seen.
+    let slow;
+    const wait = () => { window.clearTimeout(slow); slow = window.setTimeout(() => { if (live && !step.current.ready) setStatus("slow"); }, SLOW_AFTER); };
+    const seen = "IntersectionObserver" in window && new IntersectionObserver(([e]) => { if (e.isIntersecting) wait(); else window.clearTimeout(slow); });
+    if (seen) seen.observe(box.current); else wait();
     loadWidget().then(() => {
       if (!live) return;
       el.replaceChildren();
@@ -143,7 +147,7 @@ export default function CalendlyInline({ note, eager }) {
       const frame = el.querySelector("iframe");
       if (frame) frame.title = "Choose a time for your free strategy call";
     }).catch(() => { if (live) setStatus("slow"); });
-    return () => { live = false; window.clearTimeout(slow); el.replaceChildren(); };
+    return () => { live = false; window.clearTimeout(slow); if (seen) seen.disconnect(); el.replaceChildren(); };
   }, [near, attempt]);
 
   /* A package change updates the open calendar with the same message Calendly's widget sends on load.
