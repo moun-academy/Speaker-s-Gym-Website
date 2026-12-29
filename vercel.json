@@ -24,6 +24,14 @@
       "destination": "/links/index.html"
     },
     {
+      "source": "/us",
+      "destination": "/us.html"
+    },
+    {
+      "source": "/us/",
+      "destination": "/us.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
