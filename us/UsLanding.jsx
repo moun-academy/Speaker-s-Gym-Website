@@ -3,13 +3,18 @@ import brandLogo from "../Logo.webp";
 import marouanePhoto from "../Marouane.webp";
 import HeroVideo from "../HeroVideo.jsx";
 import YouTubeEmbed from "../YouTubeEmbed.jsx";
+import groupPhoto from "../hero-video-thumbnail.webp";
 import { VIDEOS } from "../testimonials.js";
 import CalendlyInline from "./CalendlyInline.jsx";
 import { track, trackCheckout } from "./track.js";
-import { COACH_VIDEO, CTA, DEMOS, FAQS, LEVELS, MISSION, PACKAGES, SKILLS, STAGES, STRUGGLES, TESTIMONIAL_CONTEXT, perHour } from "./content.js";
+import { COACH_VIDEO, CTA, DEMOS, FAQS, LEVELS, PACKAGES, SKILLS, STAGES, STORY_ORDER, STRUGGLES, TESTIMONIAL_CONTEXT, perHour } from "./content.js";
 import "./UsLanding.css";
 
 const cx = (...c) => c.filter(Boolean).join(" ");
+const STORIES = STORY_ORDER.map((id) => {
+  const [, name, role, quote] = VIDEOS.find(([v]) => v === id);
+  return { id, name, quote, about: [TESTIMONIAL_CONTEXT[id], role].filter(Boolean).join(". ") };
+});
 const EMAIL = "marouane@speakers-gym.com";
 
 function useSeen(threshold = 0.15) {
@@ -171,6 +176,9 @@ function CoachVideo() {
 export default function UsLanding() {
   const [packId, setPackId] = useState(null);
   const [sticky, setSticky] = useState(false);
+  const [allStories, setAllStories] = useState(false);
+  // On phones the package details start closed, so the three prices are easy to compare.
+  const [wide] = useState(() => window.matchMedia("(min-width: 981px)").matches);
   const [wantsCall, setWantsCall] = useState(false);
   const heroRef = useRef(null);
   const packsRef = useRef(null);
@@ -260,11 +268,49 @@ export default function UsLanding() {
           </ul>
         </section>
 
+        <section className="us-light" id="results">
+          <div className="us-sec">
+            <div className="us-group">
+              <Reveal>
+                <h2>Real people. <em>Real practice.</em></h2>
+                <p className="us-sub">Workshop and course participants, in their own words.</p>
+              </Reveal>
+              <Reveal delay={100}>
+                <figure>
+                  <img src={groupPhoto} alt="Marouane seated in the middle of a group of smiling workshop participants" width="1280" height="853" loading="lazy" decoding="async" />
+                  <figcaption>Marouane with workshop participants</figcaption>
+                </figure>
+              </Reveal>
+            </div>
+            <div className="us-videos" tabIndex={0} role="region" aria-label="Student testimonial videos">
+              {(allStories ? STORIES : STORIES.slice(0, 3)).map(({ id, name, about, quote }) => (
+                <figure key={id}>
+                  <div className="us-embed"><YouTubeEmbed id={id} title={`${name}'s testimonial`} /></div>
+                  <figcaption>
+                    <blockquote>“{quote}”</blockquote>
+                    <cite><b>{name}</b><span>{about}</span></cite>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+            {!allStories && <button type="button" className="us-link us-more" onClick={() => setAllStories(true)}>Show 3 more stories</button>}
+          </div>
+        </section>
+
+        <section className="us-sec" id="struggles">
+          <Reveal><h2>Sound <em>familiar?</em></h2></Reveal>
+          <ul className="us-shift">
+            {STRUGGLES.map(([now, title]) => (
+              <li key={title}><Reveal><p className="us-now">{now}</p><h3>{title}</h3></Reveal></li>
+            ))}
+          </ul>
+        </section>
+
         <section className="us-band" id="practice">
           <div className="us-sec us-split">
             <Reveal>
               <h2>Try one correction. <em>Same idea, said clearly.</em></h2>
-              <p className="us-sub">This is how a session works. You answer, you get one specific note, and you go again. The second attempt uses PREP: Point, Reason, Example, Point.</p>
+              <p className="us-sub">You answer, you get one specific note, and you go again. That is a session.</p>
               <p className="us-hint us-hint--left">Fictional exercise. In coaching, we use your own situations.</p>
               <a href="#packages" className="us-link us-only-wide">Compare packages</a>
             </Reveal>
@@ -275,79 +321,24 @@ export default function UsLanding() {
           </div>
         </section>
 
-        <section className="us-sec" id="struggles">
+        <section className="us-sec us-split" id="method">
           <Reveal>
-            <h2>You do great work. <em>Your voice should show it.</em></h2>
-            <p className="us-sub">If any of these sound like your week, this is what we train instead.</p>
+            <h2>Learn the technique. <em>Then use it at work.</em></h2>
+            <p className="us-sub">You practice with Marouane, then take one manageable step into your real workday. After each step, you review what happened together.</p>
+            <ul className="us-skills" aria-label="Skills you train">{SKILLS.map(([k]) => <li key={k}>{k}</li>)}</ul>
           </Reveal>
-          <ul className="us-shift">
-            {STRUGGLES.map(([now, title, text]) => (
-              <li key={title}>
-                <Reveal>
-                  <p className="us-now">{now}</p>
-                  <div className="us-next"><h3>{title}</h3><p>{text}</p></div>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="us-band" id="method">
-          <div className="us-sec">
-            <Reveal>
-              <h2>Learn the technique. <em>Then use it at work.</em></h2>
-              <p className="us-sub">You build the skill with Marouane, then take it into your real workday one manageable step at a time.</p>
-            </Reveal>
-            <div className="us-tracks">
-              <Reveal>
-                <article>
-                  <h3>Technique</h3>
-                  <p className="us-track-sub">Builds the skill</p>
-                  <dl>{SKILLS.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-                </article>
-              </Reveal>
-              <span className="us-plus" aria-hidden="true">+</span>
-              <Reveal delay={100}>
-                <article>
-                  <h3>Gradual exposure</h3>
-                  <p className="us-track-sub">Builds the confidence to use it</p>
-                  <Ladder />
-                </article>
-              </Reveal>
+          <Reveal delay={100}>
+            <div className="us-steps">
+              <h3>Ten levels, one step at a time</h3>
+              <Ladder />
             </div>
-            <Reveal>
-              <div className="us-mission">
-                <h3>Your first real-world mission</h3>
-                <p>“{MISSION}”</p>
-              </div>
-            </Reveal>
-            <Reveal><p className="us-line">Technique builds the skill. <em>Exposure gives you access to it under pressure.</em></p></Reveal>
-          </div>
-        </section>
-
-        <section className="us-sec" id="results">
-          <Reveal>
-            <h2>Hear it from <em>people who trained with Marouane.</em></h2>
-            <p className="us-sub">Workshop and course participants, in their own words.</p>
           </Reveal>
-          <div className="us-videos" tabIndex={0} role="region" aria-label="Student testimonial videos">
-            {VIDEOS.map(([id, name, role, quote]) => (
-              <figure key={id}>
-                <div className="us-embed"><YouTubeEmbed id={id} title={`${name}'s testimonial`} /></div>
-                <figcaption>
-                  <blockquote>“{quote}”</blockquote>
-                  <cite><b>{name}</b><span>{[TESTIMONIAL_CONTEXT[id], role].filter(Boolean).join(". ")}</span></cite>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-          <p className="us-hint us-swipe">Swipe for more stories</p>
         </section>
 
         <section className="us-sec" id="packages" ref={packsRef}>
           <Reveal>
             <h2>What do you need to <em>be ready for?</em></h2>
-            <p className="us-sub">Every hour is private, live and online with Marouane. Buy now if you know what you need, or talk it through on a free call first.</p>
+            <p className="us-sub">Every hour is live and 1-on-1 with Marouane. Buy now, or talk it through on a free call first.</p>
           </Reveal>
           {checkoutFailed && <p className="us-alert" role="alert">The payment page did not open, and you have not been charged. Please try again, or email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>}
           <div className="us-packs">
@@ -361,8 +352,11 @@ export default function UsLanding() {
                     <strong><sup>$</sup>{p.price}</strong>
                     <span><b>{p.hours} hours</b>USD total<small>{perHour(p)}</small></span>
                   </div>
-                  {p.plus && <p className="us-incl">{p.plus}</p>}
-                  <ul>{p.items.map((t) => <li key={t}><Check />{t}</li>)}</ul>
+                  <details className="us-details" open={wide}>
+                    <summary>What you’ll practice<i aria-hidden="true">+</i></summary>
+                    {p.plus && <p className="us-incl">{p.plus}</p>}
+                    <ul>{p.items.map((t) => <li key={t}><Check />{t}</li>)}</ul>
+                  </details>
                   <BuyButton pack={p} className={cx("us-btn us-btn--full", p.id !== "lead" && "us-btn--line")}>
                     Buy {p.hours} hours for ${p.price}<span className="us-sr">, {p.name}</span>
                   </BuyButton>
@@ -374,12 +368,6 @@ export default function UsLanding() {
             ))}
           </div>
           <p className="us-next-step">One payment in US dollars on Stripe’s secure page. The free call needs no card.</p>
-          <Reveal>
-            <div className="us-guide">
-              <h3>Not sure which one fits?</h3>
-              <dl>{PACKAGES.map((p) => <div key={p.id}><dt>{p.fit}</dt><dd>{p.hours} hours</dd></div>)}</dl>
-            </div>
-          </Reveal>
         </section>
 
         <section className="us-band">
@@ -393,10 +381,11 @@ export default function UsLanding() {
           </div>
         </section>
 
-        <section className="us-sec us-book" id="book" ref={bookRef}>
+        <section className="us-light" id="book" ref={bookRef}>
+          <div className="us-sec us-book">
           <div className="us-book-copy">
             <h2>What’s the next conversation <em>you want to get right?</em></h2>
-            <p className="us-sub">Bring a meeting, presentation, or question you’re preparing for. In 30 minutes, we’ll identify where you get stuck, decide what to practice first, and see which package fits. You can use a fictional example to keep work details private.</p>
+            <p className="us-sub">Bring a meeting, presentation, or question you’re preparing for. In 30 minutes, we’ll find where you get stuck, choose what to practice first, and see which package fits.</p>
             <p className="us-freeline"><b>Free strategy call.</b> 30 minutes on video. No card needed.</p>
           </div>
           <div className="us-book-panel">
@@ -418,6 +407,7 @@ export default function UsLanding() {
               )}
             </div>
             <CalendlyInline note={note} eager={wantsCall} />
+          </div>
           </div>
         </section>
 

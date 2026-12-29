@@ -4,12 +4,11 @@ export const CTA = "Book a free strategy call";
 
 export { PACKAGES, perHour } from "./packages.js";
 
+/* [what it feels like, what you train instead] */
 export const STRUGGLES = [
-  ["You wait for the right moment to speak. Then the meeting ends.", "Speak up early", "Make your point while it can still shape the decision."],
-  ["It is clear in your head. It comes out tangled.", "Explain it clearly", "Lead with the point, back it up, and stop when it lands."],
-  ["Someone asks, “What do you think?” and your mind goes blank.", "Think on the spot", "Take a calm pause and answer with a structure you trust."],
-  ["You read the slides and watch people check their phones.", "Keep the room with you", "Use pace, pitch and stories so people want to listen."],
-  ["Your heart races before it is even your turn.", "Speak while nervous", "Build up in small steps, so nerves stop deciding for you."],
+  ["You wait for the right moment to speak. Then the meeting ends.", "Speak up early"],
+  ["It is clear in your head. It comes out tangled.", "Explain it clearly"],
+  ["Someone asks, “What do you think?” and your mind goes blank.", "Think on the spot"],
 ];
 
 /* Fictional exercises. `after` follows PREP: Point, Reason, Example, Point. */
@@ -88,8 +87,6 @@ export const STAGES = [
   ["Lead the discussion", 7, 10],
 ];
 
-export const MISSION = "At your next team meeting, give your recommendation in the first five minutes. We’ll review what happened together.";
-
 /* Where each testimonial comes from, based only on what the person says on camera. */
 export const TESTIMONIAL_CONTEXT = {
   AmX2dVv8qcM: "MOUN Academy course",
@@ -99,6 +96,9 @@ export const TESTIMONIAL_CONTEXT = {
   fiyvwTk2Iq4: "Workshop",
   XQ5x8_tnI7M: "Two-hour workshop",
 };
+
+/* The first three show at once; the rest open with "Show 3 more stories". */
+export const STORY_ORDER = ["QzFvN_5MPWI", "cm3G7biEwHI", "AmX2dVv8qcM", "Kctzf04s41c", "fiyvwTk2Iq4", "XQ5x8_tnI7M"];
 
 /* A public 62-second short from the Speaker's Gym YouTube channel. */
 export const COACH_VIDEO = { id: "kSHpN2U9GWI", title: "How to join a conversation without interrupting" };
