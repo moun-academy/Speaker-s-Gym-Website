@@ -2,11 +2,12 @@ import { useEffect, useState } from "react";
 import brandLogo from "../Logo.webp";
 import { PACKAGES } from "./packages.js";
 import "./UsLanding.css";
+import { trackReceipt } from "./track.js";
 
 const EMAIL = "marouane@speakers-gym.com";
 
 /* The screen after payment. It says "paid" only when Stripe confirms it.
-   It sends no purchase event to Meta: opening or refreshing a page is not a sale. */
+   A return URL alone is never evidence of a sale. */
 export default function UsPaid({ session }) {
   const [state, setState] = useState("checking");
   const [pack, setPack] = useState(null);
@@ -19,6 +20,7 @@ export default function UsPaid({ session }) {
       .then((j) => {
         if (!live) return;
         setPack(PACKAGES.find((p) => p.id === j.package) || null);
+        trackReceipt(j);
         setState(j.paid ? "paid" : "unconfirmed");
       })
       .catch(() => { if (live) setState("unconfirmed"); });

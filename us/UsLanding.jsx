@@ -6,6 +6,7 @@ import YouTubeEmbed from "../YouTubeEmbed.jsx";
 import groupPhoto from "../hero-video-thumbnail.webp";
 import { VIDEOS } from "../testimonials.js";
 import CalendlyInline from "./CalendlyInline.jsx";
+import { hasMarketingConsent } from "../metaTracking.js";
 import { track, trackCheckout } from "./track.js";
 import { CALL_STEPS, CARD_INCLUDES, COACH_VIDEO, CTA, DEMOS, FAQS, INCLUDED, LEVELS, MOMENTS, PACKAGES, SKILLS, STAGES, STORY_ORDER, STRUGGLES, TESTIMONIAL_CONTEXT } from "./content.js";
 import "./UsLanding.css";
@@ -66,6 +67,7 @@ function BuyButton({ pack, className, children }) {
   return (
     <form action="/api/us-checkout" method="post" onSubmit={onSubmit}>
       <input type="hidden" name="package" value={pack.id} />
+      {hasMarketingConsent() && <input type="hidden" name="sg_marketing" value="yes" />}
       {AD_TAGS.filter((k) => query.get(k)).map((k) => <input type="hidden" key={k} name={k} value={query.get(k)} />)}
       <button type="submit" className={className} aria-disabled={going}>{going ? "Opening secure payment…" : children}</button>
     </form>

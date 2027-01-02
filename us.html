@@ -21,6 +21,17 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" /></noscript>
+    <!-- Keep the Checkout session identifier out of analytics, while preserving reloads. -->
+    <script>
+      (function () {
+        var url = new URL(location.href);
+        var paid = url.searchParams.get("paid");
+        if (paid) {
+          url.searchParams.delete("paid");
+          history.replaceState({ sgPaid: paid }, "", url);
+        }
+      })();
+    </script>
     <!-- Google Tag Manager -->
     <script>
       (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':

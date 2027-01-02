@@ -8,7 +8,7 @@ import { installCalendlyBookingTracking } from "../metaTracking.js";
 installCalendlyBookingTracking({ redirectTo: "/success" });
 
 // Stripe sends buyers back to /us?paid=<checkout session>.
-const paidSession = new URLSearchParams(window.location.search).get("paid");
+const paidSession = window.history.state?.sgPaid || new URLSearchParams(window.location.search).get("paid");
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>

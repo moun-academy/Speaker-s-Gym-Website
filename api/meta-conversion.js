@@ -1,7 +1,6 @@
 import { createHash } from "node:crypto";
 
-const PIXEL_ID = "952702819397221";
-const DEFAULT_GRAPH_API_VERSION = "v26.0";
+import { sendMeta } from "../lib/meta.js";
 const EVENT_NAME = "Schedule";
 const MAX_EVENT_AGE_SECONDS = 24 * 60 * 60;
 
@@ -128,46 +127,11 @@ export default async function handler(request, response) {
     return response.status(400).json({ ok: false, error: code });
   }
 
-  const graphVersion = process.env.META_GRAPH_API_VERSION || DEFAULT_GRAPH_API_VERSION;
-  const payload = { data: [event] };
-  if (process.env.META_TEST_EVENT_CODE) {
-    payload.test_event_code = process.env.META_TEST_EVENT_CODE;
-  }
-
   try {
-    const metaEndpoint = new URL(
-      `https://graph.facebook.com/${graphVersion}/${PIXEL_ID}/events`,
-    );
-    metaEndpoint.searchParams.set("access_token", accessToken);
-
-    const metaResponse = await fetch(
-      metaEndpoint,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(payload),
-      },
-    );
-    const result = await metaResponse.json();
-
-    if (!metaResponse.ok) {
-      console.error("Meta CAPI request failed", {
-        status: metaResponse.status,
-        code: result?.error?.code,
-        type: result?.error?.type,
-      });
-      return response.status(502).json({ ok: false, error: "meta_request_failed" });
-    }
-
-    return response.status(200).json({
-      ok: true,
-      events_received: result.events_received,
-      fbtrace_id: result.fbtrace_id,
-      test_mode: Boolean(process.env.META_TEST_EVENT_CODE),
-    });
+    const result = await sendMeta(event);
+    return response.status(200).json({ ok: true, events_received: result.events_received });
   } catch {
-    return response.status(502).json({ ok: false, error: "meta_unavailable" });
+    console.error("Schedule delivery failed", event.event_id);
+    return response.status(502).json({ ok: false, error: "meta_request_failed" });
   }
 }

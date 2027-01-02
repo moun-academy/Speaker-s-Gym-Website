@@ -50,7 +50,8 @@ function directUrl(note) {
   for (const k of UTM) if (q.get(`utm_${k}`)) out.set(`utm_${k}`, q.get(`utm_${k}`));
   if (note) out.set("a1", note);
   const s = out.toString();
-  return s ? `${SLUG}?${s}` : SLUG;
+  const path = "/api/us-calendly";
+  return s ? `${path}?${s}` : path;
 }
 
 const isCalendly = (origin) => /^https:\/\/([a-z0-9-]+\.)*calendly\.com$/.test(origin);

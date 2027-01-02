@@ -23,3 +23,20 @@ export function trackCheckout(pack) {
   try { window.fbq?.("track", CHECKOUT.fbq, { ...money, content_name: `US ${pack.name}` }); } catch { /* ignore */ }
   try { window.gtag?.("event", CHECKOUT.gtag, { ...money, items: [{ item_name: `US ${pack.name}` }] }); } catch { /* ignore */ }
 }
+
+
+// The server returns this receipt only for a verified, paid US session. Its ID is
+// the same as the webhook's. Suppress refreshes even after Meta's deduplication window.
+export function trackReceipt(receipt) {
+  const { order } = receipt || {};
+  if (!receipt?.paid || receipt.live !== true || !order?.id ||
+      typeof window.fbq !== "function" || !["www.speakers-gym.com","speakers-gym.com"].includes(window.location.hostname)) return;
+  if (receipt.created && Date.now() / 1000 - receipt.created >= 48 * 3600) return;
+  const { id, ...fields } = order;
+  const key = "sg_paid_" + id;
+  try { if (window.localStorage.getItem(key)) return; } catch { /* private browsing */ }
+  try {
+    window.fbq("track", "Purchase", fields, {eventID: id});
+    window.localStorage.setItem(key, "1");
+  } catch { /* the signed webhook also reports this payment */ }
+}

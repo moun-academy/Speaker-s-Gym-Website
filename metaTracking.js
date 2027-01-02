@@ -22,7 +22,7 @@ function readStorageValue(key) {
   }
 }
 
-function hasMarketingConsent() {
+export function hasMarketingConsent() {
   if (typeof window === "undefined") return false;
 
   const oneTrustGroups = String(window.OnetrustActiveGroups || "")
@@ -124,8 +124,9 @@ export function installCalendlyBookingTracking({ redirectTo = "/success" } = {})
 }
 
 export async function trackConfirmedCalendlyBooking(calendlyEvent) {
-  const eventId = createEventId();
-  const eventSourceUrl = window.location.href;
+  const invitee = calendlyEvent?.data?.payload?.invitee?.uri?.match(/\/invitees\/([a-z0-9-]{8,70})$/i)?.[1];
+  const eventId = invitee ? "sg_booking_" + invitee : createEventId();
+  const eventSourceUrl = window.location.origin + window.location.pathname;
 
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({
@@ -134,7 +135,7 @@ export async function trackConfirmedCalendlyBooking(calendlyEvent) {
   });
 
   if (typeof window.fbq === "function") {
-    window.fbq("track", META_EVENT_NAME, {}, { eventID: eventId });
+    try { window.fbq("track", META_EVENT_NAME, {}, { eventID: eventId }); } catch { /* still send server event */ }
   }
 
   const response = await fetch("/api/meta-conversion", {

@@ -1,4 +1,7 @@
 import { Stripe } from "stripe";
+import { randomUUID } from "node:crypto";
+import { matchFields, digest } from "../lib/meta.js";
+import { paidOrder } from "../lib/us-orders.js";
 import { PACKAGES } from "../us/packages.js";
 
 /* Direct purchase for the /us page only.
@@ -18,7 +21,8 @@ function readBody(body) {
 // Preview deployments must never take real money, even if a live key is set there by mistake.
 export function stripeKey(env) {
   const key = env.STRIPE_SECRET_KEY || "";
-  if (!key || (env.VERCEL_ENV === "preview" && !/^(sk|rk)_test_/.test(key))) return null;
+  const valid = env.VERCEL_ENV === "production" ? /^(sk|rk)_live_/ : /^(sk|rk)_test_/;
+  if (!valid.test(key)) return null;
   return key;
 }
 
@@ -74,22 +78,25 @@ export function sessionParams(pack, body, origin) {
   };
 }
 
-export function createHandler({ env = process.env, connect = (key) => new Stripe(key, { apiVersion: "2026-03-25.dahlia" }) } = {}) {
+export function createHandler({ env = process.env, connect = (key) => new Stripe(key) } = {}) {
   return async function handler(request, response) {
     response.setHeader("Cache-Control", "private, no-store");
     const key = stripeKey(env);
 
+    const live = env.VERCEL_ENV === "production";
     if (request.method === "GET") {
       const id = String(request.query?.session_id || "");
-      if (!SESSION_ID.test(id)) return response.status(400).json({ paid: false, error: "invalid_session" });
+      if (!SESSION_ID.test(id) || !id.startsWith(live ? "cs_live_" : "cs_test_")) return response.status(400).json({ paid: false, error: "invalid_session" });
       if (!key) return response.status(500).json({ paid: false, error: "stripe_not_configured" });
       try {
         const session = await connect(key).checkout.sessions.retrieve(id);
         const pack = session.metadata?.page === "us" && PACKAGES.find((p) => p.id === session.metadata.package);
         if (!pack) return response.status(404).json({ paid: false, error: "not_found" });
-        return response.status(200).json({ paid: session.payment_status === "paid", package: pack.id });
+        const order = paidOrder(session, live);
+        if (session.id !== id || session.livemode !== live) return response.status(404).json({ paid: false, error: "not_found" });
+        return response.status(200).json({ paid: Boolean(order), package: pack.id, order, live, created: session.created });
       } catch (error) {
-        console.error("US checkout lookup failed:", error.message);
+        console.error("US checkout lookup failed", error.code);
         return response.status(502).json({ paid: false, error: "lookup_failed" });
       }
     }
@@ -107,11 +114,18 @@ export function createHandler({ env = process.env, connect = (key) => new Stripe
       const body = readBody(request.body);
       const pack = PACKAGES.find((p) => p.id === body.package);
       if (!key || !pack) throw new Error(key ? "unknown_package" : "stripe_not_configured");
-      const host = request.headers["x-forwarded-host"] || request.headers.host;
-      const session = await createSession(connect(key), sessionParams(pack, body, `https://${host}`));
+      const host = request.headers.host;
+      if (live && !["www.speakers-gym.com", "speakers-gym.com"].includes(host)) throw Error("invalid_host");
+      const params = sessionParams(pack, body, "https://" + host);
+      const attribution = matchFields(request.headers);
+      if (body.sg_marketing === "yes") attribution.sg_marketing = "yes";
+      params.metadata = { ...params.metadata, ...attribution, sg_visitor: digest(attribution.fbp || randomUUID()) };
+      const session = await createSession(connect(key), params);
+      if (session.livemode !== live || !session.id?.startsWith(live ? "cs_live_" : "cs_test_") ||
+          !session.url?.startsWith("https://checkout.stripe.com/")) throw Error("checkout_mode_mismatch");
       return go(session.url);
     } catch (error) {
-      console.error("US checkout failed:", error.message);
+      console.error("US checkout failed", error.code || error.message);
       return go("/us?checkout=error#packages");
     }
   };

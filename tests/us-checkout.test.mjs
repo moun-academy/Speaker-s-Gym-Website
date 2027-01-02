@@ -10,8 +10,8 @@ function res() {
 const fake = (over = {}) => {
   const calls = [];
   const client = { checkout: { sessions: {
-    create: async (p) => { calls.push(p); return { url: "https://checkout.stripe.com/c/pay/cs_test_x" }; },
-    retrieve: async () => ({ payment_status: "paid", metadata: { page: "us", package: "lead" } }),
+    create: async (p) => { calls.push(p); return { id: "cs_test_123456789012", livemode: false, url: "https://checkout.stripe.com/c/pay/cs_test_x" }; },
+    retrieve: async (id) => ({ id, livemode: false, payment_status: "paid", mode: "payment", client_reference_id: "us_lead_8h", currency: "usd", amount_total: 55000, metadata: { page: "us", package: "lead" } }),
     ...over,
   } } };
   return { calls, connect: () => client };
@@ -60,8 +60,13 @@ test("the confirmation says paid only when Stripe does, and only for US orders",
     await createHandler({ env, connect: fake(over).connect })({ method: "GET", query: { session_id: id }, headers: {} }, r);
     return r;
   };
-  assert.deepEqual((await ask()).body, { paid: true, package: "lead" });
-  assert.equal((await ask({ retrieve: async () => ({ payment_status: "unpaid", metadata: { page: "us", package: "lead" } }) })).body.paid, false);
+  const receipt = (await ask()).body;
+  assert.equal(receipt.paid, true);
+  assert.equal(receipt.package, "lead");
+  assert.equal(receipt.order.value, 550);
+  assert.equal(receipt.live, false);
+  assert.equal((await ask({}, "cs_live_abcdefghijkl")).code, 400);
+  assert.equal((await ask({ retrieve: async (id) => ({ id, livemode: false, payment_status: "unpaid", metadata: { page: "us", package: "lead" } }) })).body.paid, false);
   assert.equal((await ask({ retrieve: async () => ({ payment_status: "paid", metadata: {} }) })).code, 404);
   assert.equal((await ask({}, "nonsense")).code, 400);
   assert.equal((await ask({ retrieve: async () => { throw new Error("down"); } })).code, 502);
@@ -84,7 +89,7 @@ test("the payment page carries the logo, and a refused logo never stops the sale
   const create = async (p) => {
     tries.push(p);
     if (p.branding_settings) throw Object.assign(new Error("bad logo"), { type: "StripeInvalidRequestError" });
-    return { url: "https://checkout.stripe.com/c/pay/cs_test_x" };
+    return { id: "cs_test_123456789012", livemode: false, url: "https://checkout.stripe.com/c/pay/cs_test_x" };
   };
   const r = res();
   await createHandler({ env, connect: fake({ create }).connect })(post({ package: "lead" }), r);
