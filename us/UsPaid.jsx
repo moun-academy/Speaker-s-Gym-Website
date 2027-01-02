@@ -10,6 +10,7 @@ const EMAIL = "marouane@speakers-gym.com";
    A return URL alone is never evidence of a sale. */
 export default function UsPaid({ session }) {
   const [state, setState] = useState("checking");
+  const [qa, showQA] = useState("");
   const [pack, setPack] = useState(null);
 
   useEffect(() => {
@@ -20,6 +21,15 @@ export default function UsPaid({ session }) {
       .then((j) => {
         if (!live) return;
         setPack(PACKAGES.find((p) => p.id === j.package) || null);
+        if (j.paid && !j.live && __STRIPE_TEST_MODE__) {
+          const check = async (n=0) => {
+            const r = await fetch('/api/sandbox-check', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:session})});
+            const details = await r.json();
+            if(r.status === 202 && n < 5) {setTimeout(()=>check(n+1),1200);return;}
+            showQA(JSON.stringify(details));
+          };
+          check().catch(()=>showQA('Could not read the test receipt.'));
+        }
         trackReceipt(j);
         setState(j.paid ? "paid" : "unconfirmed");
       })
@@ -33,7 +43,7 @@ export default function UsPaid({ session }) {
 
   return (
     <main className="us us-paid">
-      <div aria-live="polite">
+      <div aria-live="polite"><div style={{overflowWrap:"anywhere"}}>{qa}</div>
         <img src={brandLogo} alt="The Speaker's Gym" width="72" height="72" />
         {state === "checking" && <><h1>One moment.</h1><p className="us-sub">We are confirming your payment with Stripe.</p></>}
         {state === "paid" && (
