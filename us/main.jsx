@@ -15,3 +15,14 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     {paidSession ? <UsPaid session={paidSession} /> : <UsLanding />}
   </React.StrictMode>,
 );
+
+if (__STRIPE_TEST_MODE__ && new URLSearchParams(location.search).has('verify-first')) {
+  const box=document.createElement('section');
+  const btn=document.createElement('button');
+  btn.textContent='Check the sandbox receipt for the four-hour test';
+  btn.style.cssText='padding:20px;cursor:pointer;background:white;color:black';
+  const output=document.createElement('div');
+  output.style.cssText='color:white;padding:10px';
+  btn.onclick=async()=>{btn.disabled=true;const r=await fetch('/api/sandbox-check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({firstReceipt:true})});output.textContent=JSON.stringify(await r.json());};
+  box.append(btn,output);document.body.prepend(box);
+}
