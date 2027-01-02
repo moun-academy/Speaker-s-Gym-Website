@@ -6,13 +6,12 @@ import HeroVideo from "./HeroVideo.jsx";
 import YouTubeEmbed from "./YouTubeEmbed.jsx";
 import { VIDEOS } from "./testimonials.js";
 import marouanePhoto from "./Marouane.webp";
+import { PACKAGES } from "./us/packages.js";
 import "./Sales.css";
 import "./Zlin.css";
 
 const CONTACT_EMAIL = "marouane@speakers-gym.com";
 const CONTACT_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Zlín program question")}&body=${encodeURIComponent("Hello Speaker's Gym team,\n\nI'm interested in the Zlín program.\n\nThank you!")}`;
-/* Stripe payment link (Czech crowns): in-person group, 2 000 Kč. The tag lets us see which page the payment came from. */
-const RESERVE_URL = "https://buy.stripe.com/fZu28r8xn3Fz4K34qJ1ck0c?client_reference_id=zlin_group";
 /* In-person group: venue, schedule and session dates */
 const VENUE = "House of Culture";
 const VENUE_CZ = "Dům kultury";
@@ -21,18 +20,13 @@ const MAP_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
 const GROUP_TIME = "3 PM – 4 PM";
 const SESSION_DATES = "22 Nov, 29 Nov, 6 Dec and 13 Dec";
 
-/* Prices are in Czech crowns, per person. Black Friday founding member price for the first group in Zlín. */
-const LIST_PRICE = 4000;
-const DEAL_PRICE = 1200;
-const ONE_LIST_PRICE = 5000;
-const ONE_PRICE = 3500; // 30% off ONE_LIST_PRICE
+/* No prices on this page: people book a free call and we recommend the right plan. */
 const GROUP_MAX = 10;
 /* First session is free: people sign up with a short form (saved through /api/waitlist, tagged "zlin-free-session"). */
 const FREE_SESSION_DATE = "2026-11-22";
 const FREE_SESSION_LABEL = "Sunday 22 November";
 /* The mobile bar names the first session until it has started. */
 const FIRST_SESSION_UPCOMING = new Date() < new Date(2026, 10, 22, 15, 0);
-const kc = (n) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ")} Kč`;
 
 const cx = (...c) => c.filter(Boolean).join(" ");
 
@@ -71,8 +65,8 @@ const GROUP_LIST = [
 ];
 
 const ONE_LIST = [
-  "Weekly 60-minute private session, live online",
-  "Built around your goals",
+  "Private 60-minute sessions, live online, at times you agree together",
+  "Built around your goals and your workplace",
   "Speaker's Gym app: daily practice with AI feedback",
   "Daily feedback in our online community",
   "Follow-up on WhatsApp and in the school community",
@@ -86,15 +80,15 @@ const FOR_YOU = [
 ];
 
 const FAQS = [
-  ["Is the group in person?", `Yes. In Zlín, face to face, with a maximum of ${GROUP_MAX} people. The 1-on-1 coaching is a six-week program, online.`],
+  ["Is the group in person?", `Yes. In Zlín, face to face, with a maximum of ${GROUP_MAX} people. The 1-on-1 coaching is online, in packages of 4, 8 or 12 hours.`],
   ["Where and when does it take place?", `We meet at the ${VENUE} (${VENUE_CZ}), ${VENUE_ADDRESS}, every Sunday from ${GROUP_TIME.replace(" – ", " to ")}. Four sessions: ${SESSION_DATES}. Each one lasts 60 minutes. Maximum ${GROUP_MAX} people.`],
   ["In which language is the program?", "English. It is built for people who already speak it and want to use it with more impact."],
-  ["How long are the sessions?", "The in-person group meets in Zlín for 60 minutes every week. The 1-on-1 program runs for six weeks, with a 60-minute online session every week, focused on you and your personalized goals."],
+  ["How long are the sessions?", "The in-person group meets in Zlín for 60 minutes every week. The 1-on-1 coaching is online, in packages of 4, 8 or 12 hours, focused on you and your personalized goals."],
   ["What is the Speaker's Gym app?", "Your personal speaking gym, in your pocket. Record yourself in audio or video and receive an AI report on your structure, pace, pauses, vocal variety and filler words, with a full transcript. Then ask the AI how to improve. Add speaking games, vocal warm-ups, a guided program, levels, streaks and a progress tracker with weekly insights."],
   ["How does feedback work?", "Daily, in our online community, with follow-up on WhatsApp and in the school community."],
-  ["How much does it cost?", `The Black Friday founding member price is ${kc(DEAL_PRICE)} per person, down from ${kc(LIST_PRICE)}, for the first group in Zlín. Private 1-on-1 coaching online, a six-week program, is ${kc(ONE_PRICE)}, 30% off the usual ${kc(ONE_LIST_PRICE)}.`],
-  ["Is the first session really free?", "Yes. Pick your spot in the booking calendar and come to the first session on Sunday 22 November, free. If you love it, continue as a founding member for the rest of the masterclass."],
-  ["How do I join?", <>Book your spot to join the first session for free. To secure your place in the full masterclass, <a href={RESERVE_URL} target="_blank" rel="noopener noreferrer">claim your founding spot</a>. Questions? <a href={BOOK_URL} target="_blank" rel="noopener noreferrer">Book a free discovery call</a> or <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">contact us on WhatsApp</a>.</>],
+  ["How much does it cost?", "It depends on the program and, for 1-on-1, on how many hours you need. Book a free call and we'll recommend the plan that fits you and go through the details together."],
+  ["Is the first session really free?", "Yes. Pick your spot in the booking calendar and come to the first session on Sunday 22 November, free. If you love it, continue with the rest of the masterclass."],
+  ["How do I join?", <>Book your spot to join the first session for free. To join the full masterclass or ask a question, <a href={BOOK_URL} target="_blank" rel="noopener noreferrer">book a free discovery call</a> or <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">contact us on WhatsApp</a>.</>],
 ];
 
 function Reveal({ children, delay = 0, className = "", instant = false }) {
@@ -369,18 +363,18 @@ export default function Zlin() {
       {/* ── PLANS ── */}
       <section className="s-section" id="plans">
         <Reveal>
-          <p className="s-label">Black Friday · Founding members</p>
-          <h2 className="s-title">Become a <em>founding member.</em></h2>
-          <p className="s-sub">We just arrived in Zlín, and we are building our first group. The first {GROUP_MAX} people get the founding member price.</p>
+          <p className="s-label">Join us in Zlín</p>
+          <h2 className="s-title">Choose how you want <em>to learn.</em></h2>
+          <p className="s-sub">We just arrived in Zlín, and we are building our first group of up to {GROUP_MAX} people. Not sure which plan fits? Book a free call and we'll recommend one.</p>
         </Reveal>
         <div className="s-plans">
           <Reveal>
             <article className="s-plan s-plan--featured" id="in-person">
-              <span className="s-ribbon z-bf-ribbon">BLACK FRIDAY · FOUNDING MEMBERS</span>
+              <span className="s-ribbon">FIRST GROUP IN ZLÍN</span>
               <p className="s-plan-tag">IN PERSON · ZLÍN · MAX {GROUP_MAX}</p>
               <h3>4-week communication masterclass</h3>
               <p className="s-plan-desc">Four Sunday sessions, face to face, in a small group of up to {GROUP_MAX}.</p>
-              <div className="z-free-note"><b>First session free.</b> Try it on {FREE_SESSION_LABEL}, then continue as a founding member.</div>
+              <div className="z-free-note"><b>First session free.</b> Try it on {FREE_SESSION_LABEL}, then continue with the group.</div>
               <div className="z-venue">
                 <span className="z-venue-pin" aria-hidden="true">📍</span>
                 <div>
@@ -391,29 +385,21 @@ export default function Zlin() {
                   <a href={MAP_URL} target="_blank" rel="noopener noreferrer">View on map →</a>
                 </div>
               </div>
-              <div className="s-price">
-                <s>{kc(LIST_PRICE)}</s>
-                <strong>{kc(DEAL_PRICE)}</strong>
-                <span>per person · Four weeks</span>
-                <em className="s-deal">Black Friday founding member deal · save {kc(LIST_PRICE - DEAL_PRICE)}</em>
-              </div>
               <ul className="s-list">{GROUP_LIST.map((t) => <li key={t}><Check />{t}</li>)}</ul>
-              <a className="s-btn s-btn--gold s-btn--block" href={RESERVE_URL} target="_blank" rel="noopener noreferrer">Claim my founding spot · {kc(DEAL_PRICE)} <span aria-hidden="true">→</span></a>
+              <a className="s-btn s-btn--gold s-btn--block" href={BOOK_URL} target="_blank" rel="noopener noreferrer"><CalendarIcon size={18} /> Book a free call to join</a>
               <button type="button" className="s-btn s-btn--ghost s-btn--block z-free-btn" onClick={openFree}>Try the first session free</button>
-              <p className="s-ask">Questions? <a href={BOOK_URL} target="_blank" rel="noopener noreferrer"><CalendarIcon size={15} /> Book a free call</a></p>
-            </article>
+                          </article>
           </Reveal>
           <Reveal delay={120}>
             <article className="s-plan">
               <span className="s-ribbon s-ribbon--quiet">ONLINE</span>
               <p className="s-plan-tag">1-ON-1 COACHING <span className="s-online">Live online</span></p>
               <h3>Private coaching</h3>
-              <p className="s-plan-desc">A six-week program, one to one, fully online.</p>
-              <div className="s-price">
-                <s>{kc(ONE_LIST_PRICE)}</s>
-                <strong>{kc(ONE_PRICE)}</strong>
-                <span>per person · Six-week program · weekly 60-minute sessions</span>
-                <em className="s-deal">30% off · save {kc(ONE_LIST_PRICE - ONE_PRICE)}</em>
+              <p className="s-plan-desc">One to one, fully online. Choose 4, 8 or 12 hours.</p>
+              <div className="s-pkgs">
+                {PACKAGES.map((p) => (
+                  <div key={p.id} className="s-pkg"><strong>{p.hours} hours</strong><span>{p.name}</span></div>
+                ))}
               </div>
               <ul className="s-list">{ONE_LIST.map((t) => <li key={t}><Check />{t}</li>)}</ul>
               <a className="s-btn s-btn--ghost s-btn--block" href={BOOK_URL} target="_blank" rel="noopener noreferrer"><CalendarIcon size={18} /> Book a free discovery call</a>

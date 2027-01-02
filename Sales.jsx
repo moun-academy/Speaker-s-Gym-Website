@@ -6,6 +6,7 @@ import marouanePhoto from "./Marouane.webp";
 import YouTubeEmbed from "./YouTubeEmbed.jsx";
 import HeroVideo from "./HeroVideo.jsx";
 import { VIDEOS } from "./testimonials.js";
+import { PACKAGES } from "./us/packages.js";
 import "./Sales.css";
 
 const StripeCheckoutForm = lazy(() => import("./StripeCheckoutForm.jsx"));
@@ -36,7 +37,7 @@ const MARKETS = {
     title: "Join The Speaker's Gym | 1-on-1 or Group Coaching",
     kicker: "Live online program",
     heroFor: null,
-    assure: ["100% online · join from anywhere", "4-week money-back guarantee", "1-on-1 includes a year of group coaching"],
+    assure: ["100% online · join from anywhere", "4-week money-back guarantee", "Free call to find the plan that fits you"],
     priceNote: null,
     extraFaq: null,
   },
@@ -61,10 +62,10 @@ const MARKETS = {
     timeShort: "4–5 pm UAE time",
     title: "Join The Speaker's Gym | UAE",
     kicker: "Live online program · UAE",
-    heroFor: `A six-week program for shy and nervous professionals in the UAE. Private 1-on-1 coaching or a small group of ${GROUP_MAX}.`,
-    assure: ["100% online · join from anywhere", "4-week money-back guarantee", "1-on-1 includes a year of group coaching"],
-    priceNote: "Our prices are set in US dollars. You pay in your own currency, so the final amount may differ slightly depending on the exchange rate.",
-    extraFaq: ["Which currency do I pay in?", "Our prices are set in US dollars: $197 special price, $250, $129, $149 and $97. At checkout you pay in your own currency, converted at that day's exchange rate, so the final amount can be slightly different from the AED figure shown on this page. The dollar price never changes."],
+    heroFor: `Coaching for shy and nervous professionals in the UAE. Private 1-on-1 coaching or a small group of ${GROUP_MAX}.`,
+    assure: ["100% online · join from anywhere", "4-week money-back guarantee", "Free call to find the plan that fits you"],
+    priceNote: null,
+    extraFaq: null,
   },
 };
 /* The 1-on-1 holiday discount is always on. The end date shown rolls forward by itself: it is the 30th of the
@@ -96,8 +97,8 @@ MARKETS.qar = {
   timeShort: "3–4 pm Qatar time",
   title: "Join The Speaker's Gym | Qatar",
   kicker: "Live online program · Qatar",
-  heroFor: `A six-week program for shy and nervous professionals in Qatar. Private 1-on-1 coaching or a small group of ${GROUP_MAX}.`,
-  extraFaq: ["Which currency do I pay in?", "Our prices are set in US dollars: $197 special price, $250, $129, $149 and $97. At checkout you pay in your own currency, converted at that day's exchange rate, so the final amount can be slightly different from the QAR figure shown on this page. The dollar price never changes."],
+  heroFor: `Coaching for shy and nervous professionals in Qatar. Private 1-on-1 coaching or a small group of ${GROUP_MAX}.`,
+  extraFaq: null,
 };
 /* Europe: a copy of the UAE page with native euro prices and euro Stripe links, European time (CET),
    and "Book a call" instead of WhatsApp. oneOnOneFull (the regular €250 link) is not set yet: after the
@@ -121,11 +122,11 @@ MARKETS.eur = {
   timeLong: "1 to 2 pm CET (12 to 1 pm GMT)",
   timeShort: "1–2 pm CET",
   title: "Confidence Coaching for Shy Professionals | The Speaker's Gym Europe",
-  kicker: "For shy professionals · 6-week live online program",
-  heroFor: `A six-week program with the psychology of confidence built in. Private 1-on-1 coaching or a small group of ${GROUP_MAX}.`,
-  assure: ["100% online · join from anywhere", "4-week money-back guarantee", "1-on-1 includes a year of group coaching"],
-  priceNote: "All prices are in euros.",
-  extraFaq: ["Which currency do I pay in?", "Euros (€). The price on this page is the price you pay at checkout."],
+  kicker: "For shy professionals · live online coaching",
+  heroFor: `Coaching with the psychology of confidence built in. Private 1-on-1 coaching or a small group of ${GROUP_MAX}.`,
+  assure: ["100% online · join from anywhere", "4-week money-back guarantee", "Free call to find the plan that fits you"],
+  priceNote: null,
+  extraFaq: null,
 };
 
 /* Europe: shown as one fixed label for Central European Time (Berlin, Paris, Madrid, Prague). */
@@ -135,8 +136,8 @@ MARKETS.eur.timeLong = EU_TIME;
 MARKETS.eur.timeShort = "11 - 12pm CET";
 MARKETS.eur.timeAt = () => EU_TIME;
 MARKETS.eur.timeNote = "";
-MARKETS.eur.holiday = true;
-MARKETS.eur.embedded = true;
+MARKETS.eur.holiday = false;
+MARKETS.eur.embedded = false;
 MARKETS.eur.eight = false; // the 8-week version is kept in the code (PSYCH_WEEKS) but switched off
 MARKETS.eur.heroCall = true;
 MARKETS.eur.pillars = true;
@@ -301,12 +302,12 @@ function WaitlistModal({ group, onClose }) {
           <div className="s-modal-done">
             <span className="s-modal-tick" aria-hidden="true"><Check /></span>
             <h3 id="wl-title">You're on the list!</h3>
-            <p>We've saved your spot on the waiting list for the group starting <b>{when}</b>, at the early-bird price of <b>{M.money(PRICE.earlyBird)}</b>. We'll be in touch before enrollment opens.</p>
+            <p>We've saved your spot on the waiting list for the group starting <b>{when}</b>. We'll be in touch before enrollment opens.</p>
             <button type="button" className="s-btn s-btn--gold s-btn--block" onClick={onClose}>Done</button>
           </div>
         ) : (
           <form onSubmit={submit} noValidate>
-            <p className="s-modal-kicker">EARLY BIRD · {M.money(PRICE.earlyBird)}</p>
+            <p className="s-modal-kicker">WAITING LIST</p>
             <h3 id="wl-title">Join the waiting list</h3>
             <p className="s-modal-sub">Group starting <b>{when}</b>. {M.eight ? "Eight" : "Six"} Sundays, {M.timeShort}, max {GROUP_MAX} people.</p>
             <label className="s-field"><span>Full name</span>
@@ -402,21 +403,21 @@ function FAQ({ q, a }) {
 const Check = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>;
 
 const ONE_ON_ONE = [
-  "Six private 60-minute online sessions with Marouane",
-  "Personalized roadmap and exposure plan",
-  "1 year of the Speaker's Gym app with AI feedback",
-  "1 year in the community + private WhatsApp group and member meetups",
-  "1 year of the MOUN Academy full course (3 hours)",
+  "Live 1-on-1 online sessions with Marouane, at times you agree together",
+  "Personal feedback from Marouane",
+  "A roadmap built around your goals and your workplace",
+  "The Speaker's Gym app with AI feedback",
+  "The private community, WhatsApp group and member meetups",
+  "The full MOUN Academy course (3 hours)",
   "Your own private portal and progress tracking",
-  "Bonus: The Conversation Playbook",
 ];
 
 const groupItems = (M) => [
   `${M.eight ? "Eight" : "Six"} live online group sessions, Sundays${M.pillars ? "," : ""} ${M.time}`,
   `Maximum ${GROUP_MAX} people, so you speak every session`,
-  `The same ${M.eight ? "8" : "6"}-week plan as 1-on-1`,
-  "1 year of the Speaker's Gym app with AI feedback",
-  "1 year in the community + private WhatsApp group and member meetups",
+  "The same six skills as 1-on-1",
+  "The Speaker's Gym app with AI feedback",
+  "The private community, WhatsApp group and member meetups",
 ];
 
 const THOUGHTS = [
@@ -532,11 +533,6 @@ function SalesContent() {
 
   const next = groups[0];
   const daysToNext = next ? Math.round((next.date - new Date(new Date().toDateString())) / 86400000) : null;
-  const dealLive = true;
-  const dealEnd = nextDealEnd();
-  const oneOnOnePrice = dealLive ? PRICE.oneOnOneDeal : PRICE.oneOnOne;
-  const usdLine = (key) => (M.usdPrice ? <em className="s-usd">Priced at ${M.usdPrice[key]} USD · pay in your own currency</em> : null);
-  const oneLink = withRef(dealLive ? CHECKOUT.oneOnOne : CHECKOUT.oneOnOneFull, `${M.ref}one_on_one`);
 
   const coachSec = (
       <section className="s-section s-section--tint" id="coach">
@@ -602,16 +598,6 @@ function SalesContent() {
         {M.holiday && <Lights />}
         <div className="s-wave" aria-hidden="true">{Array.from({ length: 28 }, (_, i) => <i key={i} style={{ "--i": i }} />)}</div>
         <Reveal instant><p className="s-kicker"><span className="s-dot" aria-hidden="true" />{M.kicker}</p></Reveal>
-        {M.holiday && (
-          <Reveal instant>
-            <p className="s-holiday-pill"><span aria-hidden="true">🎄</span>
-              <span className="s-holiday-pill-text">
-                <span>Holiday season offer: {M.eight ? 8 : 6}-week coaching program starting from <b>{M.money(PRICE.earlyBird)}</b></span>
-                <small>{M.money(PRICE.earlyBird)} instead of {M.money(PRICE.group)} · Save {M.money(PRICE.group - PRICE.earlyBird)}</small>
-              </span>
-            </p>
-          </Reveal>
-        )}
         <Reveal instant delay={80}>
           {lean ? <h1>Shy at work? Become <em>confident and outspoken.</em></h1> : <h1>Speak up in <em>meetings and conversations.</em></h1>}
         </Reveal>
@@ -639,7 +625,7 @@ function SalesContent() {
         </Reveal>
         {lean && (
           <Reveal instant delay={310}>
-            <p className="s-hero-price">From <b>{M.money(PRICE.earlyBird)}</b> · 6 weeks live online · 4-week money-back guarantee</p>
+            <p className="s-hero-price">Private 1-on-1 or small group · live online · 4-week money-back guarantee</p>
           </Reveal>
         )}
         {!M.heroCall && <Reveal instant delay={320}>
@@ -873,19 +859,9 @@ function SalesContent() {
       {/* ── PLANS ── */}
       <section className="s-section" id="plans">
         <Reveal>
-          {M.holiday ? (
-            <>
-              <p className="s-label">Holiday season offer</p>
-              <h2 className="s-title">Give yourself the gift of <em>confidence.</em></h2>
-              <p className="s-sub">This holiday season, save {M.money(PRICE.oneOnOne - PRICE.oneOnOneDeal)} on 1-on-1 coaching and {M.money(PRICE.group - PRICE.groupDeal)} on group coaching.</p>
-            </>
-          ) : (
-            <>
-              <p className="s-label">Choose your plan</p>
-              <h2 className="s-title">Choose how you want <em>to learn.</em></h2>
-            </>
-          )}
-          {M.priceNote && <p className="s-sub s-price-note">{M.priceNote}</p>}
+          <p className="s-label">Choose your plan</p>
+          <h2 className="s-title">Choose how you want <em>to learn.</em></h2>
+          <p className="s-sub">Not sure which one fits? Book a free call and we'll recommend the right plan for you.</p>
           {lean && <p className="s-sub s-plans-guar"><Check /> 4-week money-back guarantee on every plan. <a href="#guarantee">How it works</a></p>}
         </Reveal>
         <div className="s-plans">
@@ -894,24 +870,14 @@ function SalesContent() {
               <span className="s-ribbon">MOST PERSONAL</span>
               <p className="s-plan-tag">1-ON-1 COACHING <span className="s-online">Live online</span></p>
               <h3>Private coaching with Marouane</h3>
-              <p className="s-plan-desc">Every session built around you: your fears, your workplace, your goals.</p>
-              <div className="s-price">
-                {dealLive && <s>{M.node(PRICE.oneOnOne)}</s>}
-                <strong>{M.node(oneOnOnePrice)}</strong>
-                <span>one payment · {WK} weeks + 1 year of access</span>
-                {usdLine(dealLive ? "oneOnOneDeal" : "oneOnOne")}
-                {dealLive && <em className="s-deal">Holiday discount · you save {M.money(PRICE.oneOnOne - PRICE.oneOnOneDeal)} · limited time, ends {dealEnd.label}{dealEnd.last ? " (last day)" : ""}</em>}
+              <p className="s-plan-desc">Every session built around you: your fears, your workplace, your goals. Choose 4, 8 or 12 hours.</p>
+              <div className="s-pkgs">
+                {PACKAGES.map((p) => (
+                  <div key={p.id} className="s-pkg"><strong>{p.hours} hours</strong><span>{p.name}</span></div>
+                ))}
               </div>
-              <ul className="s-list">{ONE_ON_ONE.map((t) => <li key={t}><Check />{M.eight ? t.replace("Six private", "Eight private") : t}</li>)}</ul>
-              <div className="s-bonus">
-                <span className="s-bonus-ico" aria-hidden="true">🎁</span>
-                <div>
-                  <small>Big bonus · included free</small>
-                  <strong>Weekly group coaching for a full year</strong>
-                  <p>Join 1-on-1 and you also get a live group session every week for 12 months. Fifty-two more chances to practice with people on the same journey.</p>
-                </div>
-              </div>
-              <CheckoutButton href={oneLink} onEmbed={M.embedded && embedOk ? () => setPay({ plan: "eu_one_on_one", ref: `${M.ref}one_on_one`, title: "1-on-1 coaching", price: M.money(oneOnOnePrice), fallback: oneLink }) : undefined} className="s-btn--gold" value={oneOnOnePrice} name="1-on-1 coaching" fallbackHref={CONTACT_HREF} fallbackLabel="Email us to enroll">Enroll in 1-on-1 coaching</CheckoutButton>
+              <ul className="s-list">{ONE_ON_ONE.map((t) => <li key={t}><Check />{t}</li>)}</ul>
+              <a className="s-btn s-btn--block s-btn--gold" href={BOOK_URL} target="_blank" rel="noopener noreferrer">Book a free call <span aria-hidden="true">→</span></a>
               <AskLink topic="1-on-1 coaching" />
             </article>
           </Reveal>
@@ -921,17 +887,9 @@ function SalesContent() {
               <p className="s-plan-tag">GROUP COACHING · MAX {GROUP_MAX} <span className="s-online">Live online</span></p>
               <h3>Small-group coaching</h3>
               <p className="s-plan-desc">Practice with real people every Sunday. Small enough that everyone speaks.</p>
-              <div className="s-price">
-                <s>{M.node(PRICE.group)}</s>
-                <strong>{M.node(PRICE.groupDeal)}</strong>
-                <span>next group · starting from <b>{M.money(PRICE.earlyBird)}</b> with early-bird for later dates · 1 year of access</span>
-                {usdLine("groupDeal")}
-                <em className="s-deal">You save {M.money(PRICE.group - PRICE.groupDeal)}</em>
-              </div>
               <ul className="s-list">{groupItems(M).map((t) => <li key={t}><Check />{t}</li>)}</ul>
               <a className="s-btn s-btn--ghost s-btn--block" href="#dates">Pick a start date <span aria-hidden="true">↓</span></a>
               <AskLink topic="group coaching" />
-              <p className="s-upsell">Want group coaching every week for a full year? <a href="#one-on-one">It comes free with 1-on-1.</a></p>
             </article>
           </Reveal>
         </div>
@@ -941,7 +899,7 @@ function SalesContent() {
       <section className="s-section s-section--tint" id="dates">
         <Reveal>
           <p className="s-label">Upcoming groups</p>
-          <h2 className="s-title">Book early, <em>save {M.money(PRICE.group - PRICE.earlyBird)}.</em></h2>
+          <h2 className="s-title">Pick your <em>start date.</em></h2>
           <p className="s-sub">Each group meets {M.eight ? "eight" : "six"} Sundays in a row, {M.time}{M.timeNote ? ` ${M.timeNote}` : ""}. {daysToNext != null && daysToNext >= 0 && <>The next one starts in <b>{daysToNext} {daysToNext === 1 ? "day" : "days"}</b>.</>}</p>
         </Reveal>
         <div className="s-dates">
@@ -951,7 +909,7 @@ function SalesContent() {
               <Reveal key={g.key} delay={i * 100}>
                 <article className={cx("s-date", g.early && "s-date--early", full && "s-date--full")}>
                   <div className="s-date-top">
-                    <span className="s-date-badge">{i === 0 ? "NEXT GROUP" : "EARLY BIRD"}</span>
+                    <span className="s-date-badge">{i === 0 ? "NEXT GROUP" : "UPCOMING"}</span>
                     <div className="s-cal" aria-hidden="true">
                       <span>{fmt(g.date, { month: "short" }).toUpperCase()}</span>
                       <strong>{g.date.getDate()}</strong>
@@ -967,22 +925,10 @@ function SalesContent() {
                     </div>
                     <span>{full ? "Full" : g.left === spots.max ? (M.pillars ? "Max " + spots.max + " people" : `${spots.max} seats available`) : `Only ${g.left} of ${spots.max} seats left`}</span>
                   </div>
-                  <div className="s-date-price">
-                    <s>{M.node(PRICE.group)}</s>
-                    <strong>{M.node(g.price)}</strong>
-                    <span>Save {M.money(PRICE.group - g.price)}</span>
-                    {usdLine(g.early ? "earlyBird" : "groupDeal")}
-                  </div>
                   {full ? (
                     <span className="s-btn s-btn--disabled s-btn--block">Group full</span>
                   ) : (
-                    g.early && !g.link ? (
-                      <button type="button" className="s-btn s-btn--ghost s-btn--block" onClick={() => setWaitFor(g)}>
-                        Join the waiting list <span aria-hidden="true">→</span>
-                      </button>
-                    ) : (
-                      <CheckoutButton href={g.link} onEmbed={M.embedded && embedOk ? () => setPay({ plan: g.early ? "eu_early_bird" : "eu_group", ref: `${M.ref}${g.early ? "early" : "group"}_${g.key}`, title: `Group coaching · starts ${fmt(g.date, { month: "long", day: "numeric" })}`, price: M.money(g.price), fallback: g.link }) : undefined} className="s-btn--gold" value={g.price} name={`Group ${g.key}`} fallbackHref={CONTACT_HREF} fallbackLabel="Email us to reserve">{g.early ? "Reserve my early-bird seat" : "Reserve my seat"}</CheckoutButton>
-                    )
+                    <a className="s-btn s-btn--gold s-btn--block" href={BOOK_URL} target="_blank" rel="noopener noreferrer">Book a free call to join <span aria-hidden="true">→</span></a>
                   )}
                 </article>
               </Reveal>
@@ -1041,15 +987,16 @@ function SalesContent() {
         <div className="s-faq-list">
           {[
             ["Is this in person or online?", "It's fully online. Every session is live on video, so you can join from anywhere. You practice with us in the session, then use it in your own meetings and conversations. And you are not on your own: members stay connected in our WhatsApp group, and we encourage in-person meetups."],
-            ["1-on-1 or group: which should I choose?", `Choose 1-on-1 if you want every session built around your exact situation and schedule. Choose the group if you'd like to practice with real people and keep the investment lower. Both follow the same ${M.eight ? "8" : "6"}-week plan, and you can upgrade later with everything you paid counting toward it.`],
+            ["1-on-1 or group: which should I choose?", "Choose 1-on-1 if you want every session built around your exact situation and schedule, in a package of 4, 8 or 12 hours. Choose the group if you'd like to practice with real people every Sunday. Both build the same six skills, and you can upgrade later with everything you paid counting toward it. Not sure? Book a free call and we'll recommend one."],
+            ["How much does it cost?", "It depends on the plan and on how many hours of 1-on-1 coaching you need. Book a free call. We'll find where you get stuck, recommend the plan that fits you and go through the details together."],
             ["Why pay for coaching when AI can help?", "In Speaker's Gym the app gives you daily reps, including AI feedback. The coaching adds a person who knows you, notices your progress, adjusts your plan and talks through what happened in your real meeting."],
             ["I prefer in-person coaching because it feels more immersive.", "Our sessions are live and interactive. And the most immersive practice is your own life. You take what we rehearse into your real meetings and conversations, then we review how it went."],
             ["How big are the groups?", `Never more than ${GROUP_MAX} people, so everyone speaks and gets feedback in every session.`],
             ["When do the group sessions happen?", `Every Sunday from ${M.timeLong}${M.timeNote ? ` ${M.timeNote}` : ""}, for ${M.eight ? "eight" : "six"} weeks in a row. New groups start on the first Sunday of the month and around the 15th.`],
             ["How much time do I need between sessions?", "About 10 to 15 minutes a day for your speaking rep in the app, plus one manageable real-world step each week."],
             ["How does the guarantee work?", "Show up to your sessions and do the practice in the community. If after 4 weeks you don't feel the change in your influence as a communicator, you get your money back, no questions asked."],
-            [`What happens after the ${M.eight ? "eight" : "six"} weeks?`, "You keep one year of access. With 1-on-1 that includes the Speaker's Gym app, the community and WhatsApp group, the MOUN Academy course, your private portal and weekly group coaching. With the group plan you keep the app, the community and the WhatsApp group."],
-            ["When can I start?", "You get access to the app right after joining. For 1-on-1, we'll contact you personally to schedule your first session. For groups, you start on the date you chose."],
+            ["What is included besides the sessions?", "With 1-on-1 you get personal feedback from Marouane, the Speaker's Gym app with AI feedback, the private community and WhatsApp group, the MOUN Academy course, your own portal and a roadmap built around you. With the group plan you get the app, the community and the WhatsApp group. You have access for as long as you are enrolled."],
+            ["When can I start?", "You get access to the app right after joining. For 1-on-1, you and Marouane agree on your session times. For groups, you start on the date you chose."],
             ...(M.extraFaq ? [M.extraFaq] : []),
           ].filter(([q]) => !(lean && (q === "How big are the groups?" || q === "When do the group sessions happen?" || q === "When can I start?"))).map(([q, a]) => <Reveal key={q}><FAQ q={q} a={a} /></Reveal>)}
         </div>

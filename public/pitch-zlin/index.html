@@ -513,6 +513,21 @@
     .now strong { white-space: nowrap; font-size: clamp(48px, 6vw, 66px); }
     .weeks { grid-template-columns: repeat(2, 1fr); }
     @media (max-width: 900px) { .weeks { grid-template-columns: 1fr; } }
+    /* Packages panel (no prices on this page) */
+    .pk-list { list-style: none; margin: 18px 0 0; display: flex; flex-direction: column; gap: 12px; }
+    .pk-list li { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; padding: 12px 14px; border: 1px solid #2c2c2c; border-radius: 14px; background: rgba(20,20,20,.55); }
+    .pk-list li.rec { border-color: rgba(240,201,103,.55); }
+    .pk-list b { font-family: var(--serif); font-variant-numeric: lining-nums; font-size: 40px; line-height: 1; color: var(--gold); text-align: center; }
+    .pk-list b small { display: block; margin-top: 4px; font-family: var(--sans); font-size: 10px; letter-spacing: .2em; color: var(--gold-muted); }
+    .pk-list strong { display: block; font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--cream); line-height: 1.2; }
+    .pk-list p { color: var(--dim); font-size: 13.5px; line-height: 1.4; margin-top: 2px; }
+    .pk-list em { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--gold); color: #141414; font-family: var(--sans); font-size: 9.5px; font-style: normal; font-weight: 700; letter-spacing: .14em; vertical-align: middle; }
+    .pk-note { margin-top: 16px; font-size: 14px; color: var(--cream); letter-spacing: .02em; }
+    .pk-big { display: flex; align-items: center; gap: 18px; margin-top: 18px; }
+    .pk-big b { font-family: var(--serif); font-variant-numeric: lining-nums; font-size: clamp(72px, 8vw, 96px); line-height: 1; color: var(--gold); font-weight: 700; }
+    .pk-big span { font-family: var(--serif); font-size: 22px; color: var(--cream); line-height: 1.25; }
+    .pk-access { margin-top: 20px; color: var(--dim); font-size: 13.5px; }
+    .stats b.pk-hours { font-size: clamp(30px, 3.6vw, 42px); }
 </style>
 </head>
 <body>
@@ -520,7 +535,7 @@
 
   <header class="topbar">
     <a class="brand" href="/"><img src="/pitch/dumbbell.png" alt=""><span>THE SPEAKER'S GYM</span></a>
-    <a class="btn btn-gold js-join" href="https://buy.stripe.com/fZu28r8xn3Fz4K34qJ1ck0c?client_reference_id=zlin_pitch" target="_blank" rel="noopener">Join the program</a>
+    <a class="btn btn-gold" href="/book-a-call">Book a free call</a>
   </header>
 
   <nav class="dots" aria-label="Sections">
@@ -790,17 +805,14 @@
     <section id="investment">
       <div class="glow" aria-hidden="true"></div>
       <div class="wrap">
-        <p class="eyebrow reveal">YOUR INVESTMENT</p>
-        <h2 class="reveal">An offer that's <em>impossible to say no to.</em></h2>
+        <p class="eyebrow reveal">YOUR PROGRAM</p>
+        <h2 class="reveal">Four weeks, <em>face to face, in Zlín.</em></h2>
         <p class="promise" id="promise" hidden><small>FOUR WEEKS FROM NOW</small><span></span></p>
-        <p class="deadline reveal" data-deadline><i aria-hidden="true"></i>BLACK FRIDAY · FOUNDING MEMBERS · FIRST GROUP STARTS 22 NOVEMBER<span data-days></span></p>
         <div class="offer reveal">
           <div class="price">
             <small>4-WEEK COMMUNICATION MASTERCLASS · ZLÍN</small>
-            <div class="was"><span>4 000 Kč</span><span class="slash" aria-hidden="true"></span></div>
-            <div class="now"><span class="badge">FOUNDING MEMBER PRICE</span><strong>1 200 Kč</strong><span class="save">You save 2 800 Kč today</span></div>
-            <p class="today">When you join during this call</p>
-            <p class="perhour">4 hours of live coaching for 1 200 Kč. <b>300 Kč an hour.</b></p>
+            <div class="pk-big"><b>4</b><span>in-person sessions<br>of 60 minutes</span></div>
+            <p class="pk-note">In a small group of up to 10 people.</p>
           </div>
           <div class="includes">
             <small>EVERYTHING YOU GET</small>
@@ -818,20 +830,17 @@
           <div><b>10</b><span>PEOPLE MAXIMUM</span><small>a small, in-person group</small></div>
         </div>
         <div class="cta-row reveal">
-          <a class="btn btn-gold js-join" id="join" href="https://buy.stripe.com/fZu28r8xn3Fz4K34qJ1ck0c?client_reference_id=zlin_pitch" target="_blank" rel="noopener">CLAIM MY FOUNDING SPOT · 1 200 Kč <span aria-hidden="true">→</span></a>
+          <a class="btn btn-gold" id="join" href="/book-a-call">BOOK A FREE CALL TO JOIN <span aria-hidden="true">→</span></a>
         </div>
-        <p class="fine reveal"><span data-deadline>Black Friday founding member deal · </span>Secure checkout with Stripe</p>
+        <p class="fine reveal">On the call, we'll go through the details together.</p>
         <button class="or reveal" id="groupToggle" type="button" aria-expanded="false" aria-controls="groupOffer">PREFER ONE-TO-ONE? <span class="or-cue">SEE THE ONLINE OPTION ↓</span></button>
         <div class="alt reveal" id="groupOffer" hidden>
           <div class="alt-head">
             <small>1-ON-1 COACHING · LIVE ONLINE</small>
-            <h3>A six-week program, <em>one to one.</em></h3>
-            <p>A weekly 60-minute private session online, built around you and your personalized goals.</p>
+            <h3>4, 8 or 12 hours, <em>one to one.</em></h3>
+            <p>Private 60-minute sessions online, built around you and your personalized goals.</p>
           </div>
           <div class="alt-price">
-            <s style="display:block;opacity:.55;font-size:.95rem">5 000 Kč</s>
-            <strong>3 500 Kč</strong>
-            <span class="alt-tag">30% OFF · 6 WEEKS</span>
             <a class="btn btn-ghost" id="joinGroup" href="/book-a-call" target="_blank" rel="noopener">BOOK A FREE DISCOVERY CALL <span aria-hidden="true">→</span></a>
           </div>
         </div>
@@ -953,33 +962,6 @@
       sections[next].scrollIntoView({ behavior: 'smooth' });
     });
 
-    // Price: as the card scrolls up the screen, slash 4 000 Kč, shrink it, then bring in 1 200 Kč.
-    // Scrolling back up plays it in reverse.
-    const price = document.querySelector('.price');
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const clamp01 = (x) => Math.max(0, Math.min(1, x));
-    const seg = (p, a, b) => { const x = clamp01((p - a) / (b - a)); return x * x * (3 - 2 * x); };
-    let priceTick = false;
-    function updatePrice() {
-      priceTick = false;
-      let p = 1;
-      if (!reduceMotion) {
-        const vh = window.innerHeight;
-        const top = price.getBoundingClientRect().top;
-        p = clamp01((vh * 0.85 - top) / (vh * 0.55));
-        // at the very bottom of the page, always finish the animation
-        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) p = 1;
-      }
-      price.style.setProperty('--s', seg(p, 0.05, 0.35).toFixed(3));
-      price.style.setProperty('--w', seg(p, 0.3, 0.55).toFixed(3));
-      price.style.setProperty('--n', seg(p, 0.5, 0.82).toFixed(3));
-      price.style.setProperty('--t', seg(p, 0.65, 0.85).toFixed(3));
-      price.classList.toggle('done', p >= 1);
-    }
-    const queuePrice = () => { if (!priceTick) { priceTick = true; requestAnimationFrame(updatePrice); } };
-    window.addEventListener('scroll', queuePrice, { passive: true });
-    window.addEventListener('resize', queuePrice);
-    updatePrice();
 
     // Effort section: clock hand sweeps 0 → 15 minutes as you scroll, bars grow day by day
     (function () {
@@ -1098,24 +1080,10 @@
     applyNotes();
     window.addEventListener('storage', (e) => { if (e.key === 'sgPitchNotes' || e.key === null) applyNotes(); });
 
-    // Holiday offer: the first group starts on 22 November 2026. After that, the deadline lines hide themselves.
-    (function () {
-      const end = new Date(2026, 10, 21, 23, 59, 59);
-      const ms = end - new Date();
-      const all = document.querySelectorAll('[data-deadline]');
-      if (ms <= 0) { all.forEach((e) => { e.hidden = true; }); return; }
-      const days = Math.ceil(ms / 86400000);
-      const label = days <= 1 ? 'STARTS TOMORROW' : 'STARTS IN ' + days + ' DAYS';
-      document.querySelectorAll('[data-days]').forEach((e) => { e.textContent = label; });
-    })();
 
-    document.querySelectorAll('.js-join').forEach((a) => a.addEventListener('click', () => {
-      try { fbq('track', 'InitiateCheckout', { value: 1200, currency: 'CZK' }); } catch (e) {}
-      try { gtag('event', 'begin_checkout', { value: 1200, currency: 'CZK' }); } catch (e) {}
-    }));
     document.getElementById('joinGroup').addEventListener('click', () => {
       try { fbq('track', 'Lead', { content_name: '1-on-1 coaching, Zlín' }); } catch (e) {}
-      try { gtag('event', 'generate_lead', { value: 3500, currency: 'CZK' }); } catch (e) {}
+      try { gtag('event', 'generate_lead', { item_name: '1-on-1 coaching, Zlín' }); } catch (e) {}
     });
   </script>
 </body>

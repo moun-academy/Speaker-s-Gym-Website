@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-  <meta name="description" content="The Speaker's Gym Transformation Program: six weeks of 1-on-1 coaching and real-world exposure, from nervous professional to confident communicator.">
+  <meta name="description" content="The Speaker's Gym Transformation Program: private 1-on-1 coaching and real-world exposure, from nervous professional to confident communicator.">
   <meta name="theme-color" content="#0d0d0d">
   <title>The Transformation Program | The Speaker's Gym</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -510,6 +510,21 @@
       .mrow { grid-template-columns: 1fr; gap: 8px; padding: 20px; }
       .marrow { text-align: left; transform: rotate(90deg); width: 24px; }
     }
+    /* Packages panel (no prices on this page) */
+    .pk-list { list-style: none; margin: 18px 0 0; display: flex; flex-direction: column; gap: 12px; }
+    .pk-list li { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; padding: 12px 14px; border: 1px solid #2c2c2c; border-radius: 14px; background: rgba(20,20,20,.55); }
+    .pk-list li.rec { border-color: rgba(240,201,103,.55); }
+    .pk-list b { font-family: var(--serif); font-variant-numeric: lining-nums; font-size: 40px; line-height: 1; color: var(--gold); text-align: center; }
+    .pk-list b small { display: block; margin-top: 4px; font-family: var(--sans); font-size: 10px; letter-spacing: .2em; color: var(--gold-muted); }
+    .pk-list strong { display: block; font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--cream); line-height: 1.2; }
+    .pk-list p { color: var(--dim); font-size: 13.5px; line-height: 1.4; margin-top: 2px; }
+    .pk-list em { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--gold); color: #141414; font-family: var(--sans); font-size: 9.5px; font-style: normal; font-weight: 700; letter-spacing: .14em; vertical-align: middle; }
+    .pk-note { margin-top: 16px; font-size: 14px; color: var(--cream); letter-spacing: .02em; }
+    .pk-big { display: flex; align-items: center; gap: 18px; margin-top: 18px; }
+    .pk-big b { font-family: var(--serif); font-variant-numeric: lining-nums; font-size: clamp(72px, 8vw, 96px); line-height: 1; color: var(--gold); font-weight: 700; }
+    .pk-big span { font-family: var(--serif); font-size: 22px; color: var(--cream); line-height: 1.25; }
+    .pk-access { margin-top: 20px; color: var(--dim); font-size: 13.5px; }
+    .stats b.pk-hours { font-size: clamp(30px, 3.6vw, 42px); }
 </style>
 </head>
 <body>
@@ -517,7 +532,7 @@
 
   <header class="topbar">
     <a class="brand" href="/"><img src="/pitch/dumbbell.png" alt=""><span>THE SPEAKER'S GYM</span></a>
-    <a class="btn btn-gold js-join" href="https://buy.stripe.com/8x214n00Rekd5O78GZ1ck06" target="_blank" rel="noopener">Join the program</a>
+    <a class="btn btn-gold" href="/book-a-call">Book a free call</a>
   </header>
 
   <nav class="dots" aria-label="Sections">
@@ -810,33 +825,34 @@
     <section id="investment">
       <div class="glow" aria-hidden="true"></div>
       <div class="wrap">
-        <p class="eyebrow reveal">YOUR INVESTMENT</p>
-        <h2 class="reveal">An offer that's <em>impossible to say no to.</em></h2>
+        <p class="eyebrow reveal">YOUR PACKAGE</p>
+        <h2 class="reveal">Choose the package <em>that fits you.</em></h2>
         <p class="promise" id="promise" hidden><small>SIX WEEKS FROM NOW</small><span></span></p>
-        <p class="deadline reveal" data-deadline><i aria-hidden="true"></i>SPECIAL OFFER · ENDS OCTOBER 31<span data-days></span></p>
         <div class="offer reveal">
           <div class="price">
-            <small>1-ON-1 COACHING + 1 YEAR OF GROUP COACHING</small>
-            <div class="was"><span>$250</span><span class="slash" aria-hidden="true"></span></div>
-            <div class="now"><span class="badge">THIS CALL&#39;S PRICE</span><strong>$179</strong><span class="save">You save $71 today</span></div>
-            <p class="today">When you join during this call</p>
-            <p class="perhour">58 hours of live coaching for $179. <b>Just over $3 an hour.</b></p>
+            <small>PRIVATE 1-ON-1 COACHING · LIVE ONLINE</small>
+            <ul class="pk-list">
+              <li><b>4<small>HOURS</small></b><div><strong>Speak Up in Meetings</strong><p>You have the idea, but wait too long to say it.</p></div></li>
+              <li class="rec"><b>8<small>HOURS</small></b><div><strong>Lead the Conversation<em>RECOMMENDED</em></strong><p>You speak, but lose your footing when others push back.</p></div></li>
+              <li><b>12<small>HOURS</small></b><div><strong>Present and Persuade</strong><p>You are presenting to clients, leadership or a larger room.</p></div></li>
+            </ul>
+            <p class="pk-note">We'll choose the right one together.</p>
           </div>
           <div class="includes">
             <small>EVERYTHING YOU GET</small>
             <ul>
-              <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M10.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/></svg></span><div><strong>6 weeks of 1-on-1 coaching</strong><p>Six one-hour live sessions with Marouane, built around your goals and your real situations.</p></div></li>
-              <li class="bonus"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="2.6"/><circle cx="5" cy="10" r="2.2"/><circle cx="19" cy="10" r="2.2"/><path d="M7.5 20c0-3.2 2-5 4.5-5s4.5 1.8 4.5 5M1.5 18c0-2.4 1.5-3.8 3.5-3.8M22.5 18c0-2.4-1.5-3.8-3.5-3.8"/></svg></span><div><strong>BONUS: 1 year of weekly group coaching<em class="tag">FREE WITH 1-ON-1</em></strong><p>One live hour every single week, for a full year. Keep practicing with the group long after your six weeks end.</p></div></li>
-              <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 9v5M12 7.5v8M14 9v5"/></svg></span><div><strong>Speaker's Gym app<em class="tag">1 YEAR</em></strong><p>Daily speaking reps with instant AI feedback. Practice privately, anytime.</p></div></li>
-              <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="15" rx="2.5"/><path d="M2.5 8.5h19M8 8.5V19"/></svg></span><div><strong>Your private portal<em class="tag">1 YEAR</em></strong><p>Your plan, your progress and your next steps, all in one place.</p></div></li>
-              <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M7 10h10M7 13.5h6"/></svg></span><div><strong>Community + WhatsApp group<em class="tag">1 YEAR</em></strong><p>Get our feedback, find a practice partner and even meet up in person.</p></div></li>
-              <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 6.5 4.5 3 5v13.5c3.5-.5 7 0 9 1.5 2-1.5 5.5-2 9-1.5V5c-3.5-.5-7 0-9 1.5zM12 6.5V20"/></svg></span><div><strong>MOUN Academy full course<em class="tag">1 YEAR</em></strong><p>Engaging lectures and assignments you can go through at your own pace.</p></div></li>
+              <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M10.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/></svg></span><div><strong>1-on-1 coaching with Marouane</strong><p>4, 8 or 12 one-hour live sessions, built around your goals and your real situations.</p></div></li>
+              <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 9v5M12 7.5v8M14 9v5"/></svg></span><div><strong>Speaker's Gym app</strong><p>Daily speaking reps with instant AI feedback. Practice privately, anytime.</p></div></li>
+              <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="15" rx="2.5"/><path d="M2.5 8.5h19M8 8.5V19"/></svg></span><div><strong>Your private portal</strong><p>Your plan, your progress and your next steps, all in one place.</p></div></li>
+              <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M7 10h10M7 13.5h6"/></svg></span><div><strong>Community + WhatsApp group</strong><p>Get our feedback, find a practice partner and even meet up in person.</p></div></li>
+              <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 6.5 4.5 3 5v13.5c3.5-.5 7 0 9 1.5 2-1.5 5.5-2 9-1.5V5c-3.5-.5-7 0-9 1.5zM12 6.5V20"/></svg></span><div><strong>MOUN Academy full course</strong><p>Engaging lectures and assignments you can go through at your own pace.</p></div></li>
             </ul>
+            <p class="pk-access">Access for as long as you are enrolled in your package.</p>
           </div>
         </div>
         <div class="stats reveal">
-          <div><b>58</b><span>HOURS OF LIVE COACHING</span><small>6 one-on-one + 52 group</small></div>
-          <div><b>12</b><span>MONTHS OF FULL ACCESS</span><small>app, portal, community, group</small></div>
+          <div><b class="pk-hours">4 · 8 · 12</b><span>HOURS OF 1-ON-1 COACHING</span><small>choose the package that fits</small></div>
+          <div><b>1</b><span>REAL SITUATION AT A TIME</span><small>practiced live, then used at work</small></div>
           <div><b>4</b><span>WEEK GUARANTEE</span><small>feel the change or money back</small></div>
         </div>
         <div class="guarantee reveal">
@@ -861,21 +877,18 @@
           </div>
         </div>
         <div class="cta-row reveal">
-          <a class="btn btn-gold js-join" id="join" href="https://buy.stripe.com/8x214n00Rekd5O78GZ1ck06" target="_blank" rel="noopener">JOIN FOR $179 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-gold" id="join" href="/book-a-call">BOOK A FREE CALL <span aria-hidden="true">→</span></a>
         </div>
-        <p class="fine reveal"><span data-deadline>Special offer ends October 31 · </span>Secure checkout with Stripe</p>
+        <p class="fine reveal">On the call, we'll choose the package that fits you.</p>
         <button class="or reveal" id="groupToggle" type="button" aria-expanded="false" aria-controls="groupOffer">PREFER A GROUP? <span class="or-cue">SEE THE SUNDAY OPTION ↓</span></button>
         <div class="alt reveal" id="groupOffer" hidden>
           <div class="alt-head">
             <small>GROUP COACHING · EVERY SUNDAY</small>
-            <h3>The same 6-week plan, <em>in a small group.</em></h3>
+            <h3>The same six skills, <em>in a small group.</em></h3>
             <p>Live every Sunday, 4–5 pm Dubai time, in a small group of 5 people maximum, practicing the same skills together.</p>
           </div>
           <div class="alt-price">
-            <s>$149</s>
-            <strong>$129</strong>
-            <span class="alt-tag">THIS CALL&#39;S PRICE</span>
-            <a class="btn btn-ghost" id="joinGroup" href="https://buy.stripe.com/7sY00jbJz0tndgz0at1ck05" target="_blank" rel="noopener">JOIN THE GROUP <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" id="joinGroup" href="/book-a-call">BOOK A FREE CALL <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
@@ -996,33 +1009,6 @@
       sections[next].scrollIntoView({ behavior: 'smooth' });
     });
 
-    // Price: as the card scrolls up the screen, slash $250, shrink it, then bring in $179.
-    // Scrolling back up plays it in reverse.
-    const price = document.querySelector('.price');
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const clamp01 = (x) => Math.max(0, Math.min(1, x));
-    const seg = (p, a, b) => { const x = clamp01((p - a) / (b - a)); return x * x * (3 - 2 * x); };
-    let priceTick = false;
-    function updatePrice() {
-      priceTick = false;
-      let p = 1;
-      if (!reduceMotion) {
-        const vh = window.innerHeight;
-        const top = price.getBoundingClientRect().top;
-        p = clamp01((vh * 0.85 - top) / (vh * 0.55));
-        // at the very bottom of the page, always finish the animation
-        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) p = 1;
-      }
-      price.style.setProperty('--s', seg(p, 0.05, 0.35).toFixed(3));
-      price.style.setProperty('--w', seg(p, 0.3, 0.55).toFixed(3));
-      price.style.setProperty('--n', seg(p, 0.5, 0.82).toFixed(3));
-      price.style.setProperty('--t', seg(p, 0.65, 0.85).toFixed(3));
-      price.classList.toggle('done', p >= 1);
-    }
-    const queuePrice = () => { if (!priceTick) { priceTick = true; requestAnimationFrame(updatePrice); } };
-    window.addEventListener('scroll', queuePrice, { passive: true });
-    window.addEventListener('resize', queuePrice);
-    updatePrice();
 
     // Effort section: clock hand sweeps 0 → 15 minutes as you scroll, bars grow day by day
     (function () {
@@ -1141,25 +1127,7 @@
     applyNotes();
     window.addEventListener('storage', (e) => { if (e.key === 'sgPitchNotes' || e.key === null) applyNotes(); });
 
-    // Special offer deadline: October 31, 2026 (end of day, visitor's time). After that, the deadline lines hide themselves.
-    (function () {
-      const end = new Date(2026, 9, 31, 23, 59, 59);
-      const ms = end - new Date();
-      const all = document.querySelectorAll('[data-deadline]');
-      if (ms <= 0) { all.forEach((e) => { e.hidden = true; }); return; }
-      const days = Math.ceil(ms / 86400000);
-      const label = days <= 1 ? 'LAST DAY' : days + ' DAYS LEFT';
-      document.querySelectorAll('[data-days]').forEach((e) => { e.textContent = label; });
-    })();
 
-    document.querySelectorAll('.js-join').forEach((a) => a.addEventListener('click', () => {
-      try { fbq('track', 'InitiateCheckout', { value: 179, currency: 'USD' }); } catch (e) {}
-      try { gtag('event', 'begin_checkout', { value: 179, currency: 'USD' }); } catch (e) {}
-    }));
-    document.getElementById('joinGroup').addEventListener('click', () => {
-      try { fbq('track', 'InitiateCheckout', { value: 129, currency: 'USD', content_name: 'Group coaching' }); } catch (e) {}
-      try { gtag('event', 'begin_checkout', { value: 129, currency: 'USD', items: [{ item_name: 'Group coaching' }] }); } catch (e) {}
-    });
   </script>
 </body>
 </html>

@@ -727,7 +727,7 @@ export default function SpeakersGym() {
             </Reveal>
             <Reveal instant delay={190}>
               <p className="hero-sub">Explain your ideas <mark>clearly</mark> and bring them to life with an <mark>engaging voice</mark>, <span className="hero-sub-end">even when you feel nervous.</span></p>
-              <p className="hero-for">A six-week program for shy and nervous professionals. Private 1-on-1 coaching or a small group of 5.</p>
+              <p className="hero-for">Coaching for shy and nervous professionals. Private 1-on-1 coaching in packages of 4, 8 or 12 hours, or a small group of 5.</p>
             </Reveal>
             <Reveal instant delay={220}>
               <div className="hero-chips">
@@ -901,7 +901,7 @@ export default function SpeakersGym() {
 
         <Reveal>
           <p style={{ color: "var(--text-dim)", marginTop: 32, lineHeight: 1.6 }}>
-            By the end of 6 weeks, you'll speak with more clarity in presentations at work and connect with more confidence at networking events.
+            Step by step, you'll speak with more clarity in presentations at work and connect with more confidence at networking events.
           </p>
         </Reveal>
       </section>
@@ -958,14 +958,15 @@ export default function SpeakersGym() {
         <div className="faq-list">
           {[
             { q: "Who is Speaker's Gym designed for?", a: "Speaker's Gym is built for shy and socially nervous professionals who know what they want to say but struggle to access it under pressure. It helps you speak with more structure, a stronger voice, and greater freedom in meetings, presentations, interviews, networking, and everyday conversations." },
-            { q: "What is included in the six-week program?", a: "You receive six private one-on-one coaching sessions, a personalized communication roadmap, a personalized exposure plan, full access to the three-hour MOUN Academy course, practical exercises, the Speaker's Gym App with AI feedback, performance tracking, feedback on real speaking situations, between-session support, and the Conversation Playbook bonus." },
+            { q: "What is included in 1-on-1 coaching?", a: "You choose a package of 4, 8 or 12 hours of live private coaching with Marouane. Every package includes a personalized communication roadmap and exposure plan, personal feedback on real speaking situations, the Speaker's Gym App with AI feedback, the private community and WhatsApp group, the full three-hour MOUN Academy course and your own portal with performance tracking. You have access for as long as you are enrolled in your package." },
+            { q: "How much does it cost?", a: "It depends on the package and how many hours you need. Book a free call and we'll recommend the one that fits you." },
             { q: "What will I work on each week?", a: "Week 1 helps you organize your thoughts with PREP. Week 2 strengthens your volume. Week 3 gives you control of your pace and spontaneous delivery. Week 4 develops intentional pauses and comfort with silence. Week 5 helps you find the music in your voice by mixing pitch with pace and volume. Week 6 brings every vocal variety skill together and shows you how to tell a captivating story that drives your point home, in a presentation, a conversation, or anywhere you speak." },
             { q: "Does real-world exposure happen throughout the program?", a: "Yes. Exposure starts in Week 1 and continues every week. Your missions begin with manageable actions and gradually move toward the situations that matter most to you, so confidence grows from real evidence rather than theory alone." },
             { q: "What makes this different from a typical communication course?", a: "MOUN Academy gives you the roadmap and communication techniques. Private coaching and personalized exposure help you use those techniques when you feel nervous. Techniques teach you what to do. Exposure teaches you to do it when it matters." },
             { q: "Is the coaching personalized?", a: "Completely. Your sessions, exposure levels, missions, feedback, and practice plan are built around your fears, workplace, goals, and real speaking situations. This is not a generic exposure challenge or a one-size-fits-all course." },
-            { q: "How much time should I set aside each week?", a: "You will have one private 60-minute coaching session each week, plus short practice and one manageable real-world mission. The plan is designed to fit into your life and build steady progress without overwhelming you." },
+            { q: "How much time should I set aside each week?", a: "You will have your private 60-minute coaching sessions, at times you agree with Marouane, plus short daily practice and one manageable real-world mission. The plan is designed to fit into your life and build steady progress without overwhelming you." },
             { q: "What if I still feel nervous while speaking?", a: "You do not need to wait until you feel fearless. We start at a level that feels manageable, practice the next step, and adjust the strategy when needed. The goal is to help you speak with growing freedom while still being yourself." },
-            { q: "Is there a money-back guarantee?", a: "Yes. Complete the six-week program and put the exercises into practice. If you do not feel significantly more confident speaking by the end, we'll refund every penny and coach you for another 30 days, completely free. We're committed to helping you get there." },
+            { q: "Is there a money-back guarantee?", a: "Yes. Complete your sessions and put the exercises into practice. If you do not feel significantly more confident speaking by the end, we'll refund every penny and coach you for another 30 days, completely free. We're committed to helping you get there." },
             { q: "When can I start?", a: "You receive immediate access to the course and app after joining. We will personally contact you to schedule your first private coaching session." },
           ].map((item, i) => (
             <Reveal key={i} delay={i * 60}>

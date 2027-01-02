@@ -16,16 +16,11 @@ const PROPOSAL = (label) =>
   );
 const WHATSAPP = whatsappLink("Hello Speaker's Gym team, I'd like to discuss a corporate program for my team.");
 
-/* Founding Partner offer: the first 5 companies get the founding rate.
-   Set FOUNDING_LEFT to 0 to end the offer; the page then shows the regular prices. No counter is shown on the page. */
+/* No prices on this page: companies request a proposal or book a discovery call.
+   The Founding Partner offer is switched off (FOUNDING_LEFT = 0). */
 const FOUNDING_TOTAL = 5;
-const FOUNDING_LEFT = 5;
-const ONLINE_LIST = 699;
-const ONLINE_FOUNDING = 489;
+const FOUNDING_LEFT = 0;
 const GROUP_MAX = 6;
-const perPerson = (price) => Math.round(price / GROUP_MAX);
-const fmt = (n) => n.toLocaleString("en-US");
-const INPERSON = 1299;
 
 const cx = (...c) => c.filter(Boolean).join(" ");
 
@@ -144,9 +139,6 @@ const plans = (founding) => [
     label: "online program",
     name: "Online program",
     lead: "Fully online",
-    list: ONLINE_LIST,
-    price: founding ? ONLINE_FOUNDING : ONLINE_LIST,
-    deal: founding ? `Founding Partner rate · save €${fmt(ONLINE_LIST - ONLINE_FOUNDING)}` : null,
     note: "per group of up to 6 · 8 weekly workshops",
     items: ["The full 8-week program", "A live 2-hour online workshop every week", "Groups of up to 6 participants", "Practice on real work situations", "The Speaker's Gym app, MOUN Academy course and progress tracking", "Feedback from your coach"],
     tag: founding ? "Founding Partner" : null,
@@ -155,9 +147,6 @@ const plans = (founding) => [
     label: "in-person program (4 in-person workshops)",
     name: "In-person program",
     lead: "Switzerland, Germany, Austria, the Czech Republic and Slovakia",
-    list: INPERSON,
-    price: INPERSON,
-    deal: founding ? "Founding Partner rate" : null,
     note: "per group of up to 6 · 4 in-person workshops",
     items: [
       "The full 8-week program",
@@ -189,12 +178,13 @@ const QUOTES = [
 ];
 
 const faqs = (founding) => [
-  ["What is the difference between the two programs?", `The online program is delivered fully online (${founding ? `€${fmt(ONLINE_FOUNDING)} at the Founding Partner rate, down from €${fmt(ONLINE_LIST)}` : `€${fmt(ONLINE_LIST)}`}). The in-person program (€${fmt(INPERSON)}) includes four in-person workshops at your workplace or a location you have, in Switzerland, Germany, Austria, the Czech Republic and Slovakia. Both run for 8 weeks, for groups of up to 6, with a live 2-hour workshop every week.`],
+  ["What is the difference between the two programs?", `The online program is delivered fully online. The in-person program includes four in-person workshops at your workplace or a location you have, in Switzerland, Germany, Austria, the Czech Republic and Slovakia. Both run for 8 weeks, for groups of up to 6, with a live 2-hour workshop every week.`],
   ["Can we try it before committing?", "Yes. We offer a free 45-minute online taster for up to 6 people, so your team can experience the method before you decide."],
-  ["Can we do it in person?", `Yes, in Switzerland, Germany, Austria, the Czech Republic and Slovakia, for a group of up to 6, for €${fmt(INPERSON)} per group. The program includes four in-person workshops: two on consecutive days at the start, where we break the limiting beliefs, and two on consecutive days at the end. The weekly workshops on your voice and delivery run live online.`],
+  ["Can we do it in person?", `Yes, in Switzerland, Germany, Austria, the Czech Republic and Slovakia, for a group of up to 6. The program includes four in-person workshops: two on consecutive days at the start, where we break the limiting beliefs, and two on consecutive days at the end. The weekly workshops on your voice and delivery run live online.`],
   ["Where do the in-person workshops take place?", "At your workplace or at another location you have. The two workshops at the start are on consecutive days, and so are the two at the end."],
   ["Who is it for?", "Professionals who know their work but hold back when they speak: in meetings, updates, presentations and conversations with clients or leadership."],
   ["What do the 8 weeks include?", "Two weeks on the psychology of confidence, where we break limiting beliefs with a six-step process, and six weeks of the communication method, practiced on real work situations. Every week is a live 2-hour workshop."],
+  ["How much does it cost?", "It depends on the format, the number of groups and where you are. Request a proposal or book a discovery call, and we will send you a proposal for your team."],
   ["How do we get started?", "Send us a message or book a discovery call. We will talk through your team's goals, confirm the right group size and agree a start date."],
 ];
 
@@ -527,9 +517,9 @@ export default function Corporate() {
       <section className="c-sec c-sec--dark" id="pricing">
         <div className="c-wrap">
           <Reveal>
-            <p className="c-label c-label--gold">Programs and pricing</p>
+            <p className="c-label c-label--gold">Programs</p>
             <h2 className="c-title c-title--light">Choose the format <em>that fits your team.</em></h2>
-            <p className="c-sub c-sub--light">Every program runs for 8 weeks, with a live 2-hour workshop every week. Prices are in euros.{founding && <> Founding rate available for the first {FOUNDING_TOTAL} companies only.</>}</p>
+            <p className="c-sub c-sub--light">Every program runs for 8 weeks, with a live 2-hour workshop every week.{founding && <> Founding rate available for the first {FOUNDING_TOTAL} companies only.</>}</p>
           </Reveal>
           {founding && (
             <Reveal>
@@ -545,13 +535,7 @@ export default function Corporate() {
                   {p.tag && <span className="c-plan-tag">{p.tag}</span>}
                   <h3>{p.name}</h3>
                   <p className="c-plan-lead">{p.lead}</p>
-                  <div className="c-price">
-                    {p.price < p.list && <s>€{fmt(p.list)}</s>}
-                    <strong>€{fmt(p.price)}</strong>
-                    <span>{p.note}</span>
-                    {p.deal && <em className="c-deal">{p.deal}</em>}
-                    <em className="c-per">About €{fmt(perPerson(p.price))} per participant <small>(full group of {GROUP_MAX})</small></em>
-                  </div>
+                  <p className="c-plan-note">{p.note}</p>
                   <ul>{p.items.map((t) => <li key={t}><Icon name="check" size={18} />{t}</li>)}</ul>
                   <button type="button" className={cx("c-btn c-btn--block", p.dark ? "c-btn--gold" : "c-btn--ink")} onClick={() => openProposal(p.name.toLowerCase())}>Request a proposal</button>
                 </article>
@@ -570,7 +554,7 @@ export default function Corporate() {
           <Reveal>
             <p className="c-label">In their words</p>
             <h2 className="c-title">What workshop participants <em>say.</em></h2>
-            <p className="c-sub">These are from our public workshops. Our first company case studies are coming from our Founding Partners.</p>
+            <p className="c-sub">These are from our public workshops. Our first company case studies are on the way.</p>
           </Reveal>
           <div className="c-cards c-cards--3">
             {QUOTES.map(([q, who], i) => (

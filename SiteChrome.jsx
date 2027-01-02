@@ -35,7 +35,7 @@ const corporateLinks = [
   ["Overview", "#overview"],
   ["Method", "#method"],
   ["Program", "#program"],
-  ["Pricing", "#pricing"],
+  ["Formats", "#pricing"],
   ["FAQ", "#faq"],
 ];
 

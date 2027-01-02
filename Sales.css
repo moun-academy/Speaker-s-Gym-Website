@@ -640,3 +640,10 @@ button.s-btn { font-family: var(--font-body); }
 .sales-page .s-holiday-pill-text b { color: #ffd98a; }
 .sales-page .s-holiday-pill-text small { font-size: .78rem; font-weight: 500; opacity: .9; letter-spacing: .01em; }
 @media (max-width: 680px) { .sales-page .s-holiday-pill-text { text-align: center; } .sales-page .s-holiday-pill { flex-direction: column; gap: 4px; } }
+
+/* 1-on-1 packages (same names and hours as /us, no prices) */
+.s-pkgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 20px 0; margin-bottom: 24px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.s-pkg { display: flex; flex-direction: column; gap: 4px; padding: 14px 12px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255,255,255,.02); }
+.s-pkg strong { font-family: var(--font-display); font-size: 1.7rem; line-height: 1; color: var(--gold); font-variant-numeric: lining-nums; }
+.s-pkg span { color: var(--text-dim); font-size: .82rem; line-height: 1.35; }
+@media (max-width: 480px) { .s-pkgs { grid-template-columns: 1fr; } .s-pkg { flex-direction: row; align-items: baseline; gap: 12px; } .s-pkg strong { font-size: 1.4rem; min-width: 92px; } }
